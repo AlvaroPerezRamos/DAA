@@ -1,26 +1,23 @@
-				load =3
-				store 2
-			
-lee:		read 1
-				load 1
-				jzero fin
-				store *2
-				load 2
-				add =1
-				store 2
-				jump lee
-fin:		load =0
-				store *2
-				load =3
-				store 2
-carga:	load *2
-				jzero fin2
-				mul =3
-				store *2
-				write *2
-				load 2
-				add =1
-				store 2
-			
-				jump carga
-fin2: 	halt
+					LOAD =0
+					STORE 2
+					READ 1
+WHILE:		LOAD 1
+					JZERO END_WH
+					LOAD 1
+					SUB =1
+					JZERO ELSE
+					LOAD 2
+					SUB =1
+					STORE 2
+					JUMP END_IF
+ELSE:			LOAD 2
+					ADD =1
+					STORE 2
+END_IF:		READ 1
+					JUMP WHILE
+END_WH:		LOAD 2
+					JZERO IGUALES
+					WRITE =0
+					JUMP FIN
+IGUALES:	WRITE =1
+FIN:			HALT

@@ -44,11 +44,12 @@ void processFile(const std::string& file_name, std::ofstream& output) {
 }
 
 int main(int argc, char* argv[]) {
-  if (argc != 2) {
+  if (argc != 3) {
     std::cerr << "Error: Invalid number of arguments" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " <input_file> <output_file>" << std::endl;
     return 1;
   }
-  std::ofstream output("output.txt");
+  std::ofstream output(argv[2]);
   processFile(argv[1], output);
   output.close();
   return 0;

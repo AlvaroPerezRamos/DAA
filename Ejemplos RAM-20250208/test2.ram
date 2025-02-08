@@ -23,7 +23,7 @@ else:			LOAD 2
 end_if:		READ 1
 					JUMP while
 end_wh:		LOAD 2
-					JZERO iguales
+					JZERO igeuales
 					WRITE =0
 					JUMP fin
 iguales:	WRITE =1

@@ -30,12 +30,15 @@ void processFile(const std::string& file_name, std::ofstream& output) {
   std::ifstream file(file_name);
   std::string line;
   while (std::getline(file, line)) {
+    std::transform(line.begin(), line.end(), line.begin(), ::toupper);
     if (std::regex_match(line, kComments) || line.empty()) {
-      //std::cout << "Comment: " << line << std::endl;
+      std::cout << "Comment: " << line << std::endl;
       continue;
     }
+    if (std::regex_match(line, kLabels)) {
+      std::cout << "Label: " << line << std::endl;
+    }
     // escribir en el archivo de salida todo en mayusculas
-    std::transform(line.begin(), line.end(), line.begin(), ::toupper);
     output << line << std::endl;
   }
 }
@@ -48,13 +51,5 @@ int main(int argc, char* argv[]) {
   std::ofstream output("output.txt");
   processFile(argv[1], output);
   output.close();
-  // Buscar etiquetas
-  std::ifstream file("output.txt");
-  std::string line;
-  while (std::getline(file, line)) {
-    if (std::regex_match(line, kLabels)) {
-      std::cout << "Label: " << line << std::endl;
-    }
-  }
   return 0;
 }

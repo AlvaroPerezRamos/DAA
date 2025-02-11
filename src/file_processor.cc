@@ -2,6 +2,11 @@
 // FileProcessor.cpp
 #include "file_processor.h"
 
+/**
+ * @brief Process a file by removing comments and empty lines
+ * @param input_file file to be processed
+ * @param output_file file to write the processed content
+ */
 void FileProcessor::processFile(const std::string& input_file,
                                 const std::string& output_file) {
   std::ifstream file(input_file);

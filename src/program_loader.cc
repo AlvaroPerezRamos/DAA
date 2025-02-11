@@ -1,8 +1,17 @@
 // ProgramLoader.cpp
 #include "program_loader.h"
 
+/**
+ * @brief Regural expression to check if a line have a label
+ */
 const std::regex kLabelRegex(R"(^\s*([A-Z_]\w*):)");
 
+/**
+ * @brief Load a program from a file
+ * @param file_name file to load the program
+ * @param program vector to store the program
+ * @param labels vector to store the labels of the program
+ */
 void ProgramLoader::loadProgram(
     const std::string& file_name, std::vector<std::string>& program,
     std::vector<std::pair<std::string, int>>& labels) {

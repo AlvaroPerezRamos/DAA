@@ -36,3 +36,5 @@
 bin/
 gen/
 out/
+obj/
+build/

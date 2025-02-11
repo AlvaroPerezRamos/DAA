@@ -1,8 +1,17 @@
 // JumpValidator.cc
 #include "jump_validator.h"
 
+/**
+ * @brief Regural expression to check if an instruction is a jump instruction having a label
+ */
 const std::regex kJumpRegex(R"(^\s*(JUMP|JGTZ|JZERO)\s+(\w+)\s*$)");
 
+/**
+ * @brief Check if all jump labels are defined in the program
+ * @param program full instruction program
+ * @param labels labels of the program, if exist
+ * @return true if all jump labels are defined, false otherwise
+ */
 bool JumpValidator::checkJumpLabels(
     const std::vector<std::string>& program,
     const std::vector<std::pair<std::string, int>>& labels) {

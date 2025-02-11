@@ -1,4 +1,6 @@
-#pragma once
+#ifndef PROGRAM_LOADER_H
+#define PROGRAM_LOADER_H
+
 #include <fstream>
 #include <iostream>
 #include <regex>
@@ -10,3 +12,5 @@ class ProgramLoader {
                           std::vector<std::string>& program,
                           std::vector<std::pair<std::string, int>>& labels);
 };
+
+#endif  // PROGRAM_LOADER_H

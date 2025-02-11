@@ -1,0 +1,8 @@
+Instruction: 	LOAD =3
+Instruction: 	STORE 1
+Instruction: 	ADD =2
+Instruction: 	STORE *2
+Instruction: 	WRITE 0
+Instruction: 	WRITE 1
+Instruction: 	WRITE 2
+Instruction: 	HALT

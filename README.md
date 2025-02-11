@@ -27,24 +27,6 @@ Todas las instrucciones son las siguientes
 
 ## Compilación y ejecución
 
-Compilación:  
-
-```bash
-make build
-```  
-
-Después de compilar, puede ejecutar manualmente con:
-
-```bash
-./simulador <ram_program.ram> <input_tape.in> <output_tape.out>
-```  
-
-Además, tiene la opción `-h` que explica el funcionamiento.
-
-## Testing
-
-Se ha implementado un script en bash que indica cuántos programas `.ram` han sido superados exitosamente. Para ejecutarlo introduzca desde el directorio principal del repo:
-
-```bash
-./test/run-test.sh
+```
+Por hacer
 ```

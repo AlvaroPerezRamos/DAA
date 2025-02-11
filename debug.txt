@@ -22,7 +22,7 @@ Instruction: 					STORE 2
 Instruction: END_IF:		READ 1
 Instruction: 					JUMP WHILE
 Instruction: END_WH:		LOAD 2
-Instruction: 					JZERO IGEUALES
+Instruction: 					JZERO IGUALES
 Instruction: 					WRITE =0
 Instruction: 					JUMP FIN
 Instruction: IGUALES:	WRITE =1

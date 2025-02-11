@@ -1,0 +1,58 @@
+/** 
+ * Universidad de La Laguna  
+ * Escuela Superior de Ingeniería y Tecnología  
+ * Grado en Ingeniería Informática  
+ * Asignatura: Diseño y Análisis de Algoritmos  
+ * Curso: 3º  
+ * Práctica 2: Experimentación y complejidad computacional  
+ * 
+ * @date 04/02/2025 
+ * 
+ * @file DirectMemoryAddressingMode.h
+ * @brief Declara la clase para el modo de direccionamiento directo.
+ * 
+ * En este modo, por ejemplo, la instrucción "LOAD 5" carga en el acumulador el valor de R5 (posición 0).
+ * 
+ * Historial de revisiones:
+ *   - 04/02/2025 - Creación del archivo.
+ * 
+ * @see MemoryAddressingMode.h
+ * 
+ * @copyright © Copyright 2025. Todos los derechos reservados.
+ */
+
+#ifndef DIRECTMEMORYADDRESSINGMODE_H
+#define DIRECTMEMORYADDRESSINGMODE_H
+
+#include "MemoryAddressingMode.h"
+
+/**
+* @brief Modo de direccionamiento directo.
+*/
+class DirectMemoryAddressingMode : public IMemoryAddressingMode {
+ private:
+  int registerIndex;  ///< Índice del registro a usar (por ejemplo, "5" en "LOAD 5").
+ public:
+  /**
+  * @brief Constructor.
+  * @param index Índice del registro.
+  */
+  explicit DirectMemoryAddressingMode(int index) : registerIndex(index) {}
+
+  /**
+  * @brief Obtiene el valor de la dirección directa.
+  * @param machine Referencia a la máquina RAM.
+  * @return Valor almacenado en el registro indicado.
+  */
+  long long getValue(RamMachineSimulator& machine) const override;
+
+  /**
+  * @brief Escribe un valor en la dirección directa.
+  * @param machine Referencia a la máquina RAM.
+  * @param newValue Valor a escribir.
+  */
+  void setValue(RamMachineSimulator& machine, long long newValue) override;
+};
+
+#endif
+ 

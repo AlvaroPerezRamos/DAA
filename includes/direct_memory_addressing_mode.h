@@ -21,38 +21,39 @@
  * @copyright © Copyright 2025. Todos los derechos reservados.
  */
 
-#ifndef DIRECTMEMORYADDRESSINGMODE_H
-#define DIRECTMEMORYADDRESSINGMODE_H
+#ifndef DIRECT_MEMORY_ADDRESSING_MODE_H_
+#define DIRECT_MEMORY_ADDRESSING_MODE_H_
 
-#include "MemoryAddressingMode.h"
+#include "memory_addressing_mode.h"
 
 /**
 * @brief Modo de direccionamiento directo.
 */
 class DirectMemoryAddressingMode : public IMemoryAddressingMode {
- private:
-  int registerIndex;  ///< Índice del registro a usar (por ejemplo, "5" en "LOAD 5").
- public:
+public:
   /**
   * @brief Constructor.
-  * @param index Índice del registro.
+  * @param register_index Índice del registro (ejemplo: 5 en "LOAD 5").
   */
-  explicit DirectMemoryAddressingMode(int index) : registerIndex(index) {}
+  explicit DirectMemoryAddressingMode(int register_index)
+      : register_index_(register_index) {}
 
   /**
   * @brief Obtiene el valor de la dirección directa.
   * @param machine Referencia a la máquina RAM.
   * @return Valor almacenado en el registro indicado.
   */
-  long long getValue(RamMachineSimulator& machine) const override;
+  long long GetValue(RamMachineSimulator &machine) const override;
 
   /**
   * @brief Escribe un valor en la dirección directa.
   * @param machine Referencia a la máquina RAM.
-  * @param newValue Valor a escribir.
+  * @param new_value Valor a escribir.
   */
-  void setValue(RamMachineSimulator& machine, long long newValue) override;
+  void SetValue(RamMachineSimulator &machine, long long new_value) override;
+
+private:
+  int register_index_;  ///< Índice del registro a usar.
 };
 
-#endif
- 
+#endif  // DIRECT_MEMORY_ADDRESSING_MODE_H_

@@ -12,7 +12,7 @@
  * 
  * @date 04/02/2025
  * 
- * @file MemoryAddressingMode.h
+ * @file memory_addressing_mode.h
  * @brief Declara la interfaz base para los modos de direccionamiento de la RAM.
  * 
  * @see https://campusingenieriaytecnologia2425.ull.es/mod/assign/view.php?id=24914
@@ -24,22 +24,20 @@
  * @copyright © Copyright 2025. Todos los derechos reservados.
  */
 
-#ifndef MEMORYADDRESSINGMODE_H
-#define MEMORYADDRESSINGMODE_H
+#ifndef MEMORY_ADDRESSING_MODE_H_
+#define MEMORY_ADDRESSING_MODE_H_
 
 #include <stdexcept>
 #include <string>
 
-class RamMachineSimulator; ///< Declaración adelantada para evitar dependencias circulares
+class RamMachineSimulator;  ///< Declaración adelantada para evitar dependencias circulares
 
 /**
 * @brief Interfaz (Strategy) para los distintos modos de direccionamiento de la RAM.
 */
 class IMemoryAddressingMode {
 public:
-  /**
-  * @brief Destructor virtual.
-  */
+  /// Destructor virtual.
   virtual ~IMemoryAddressingMode() = default;
 
   /**
@@ -47,14 +45,14 @@ public:
   * @param machine Referencia a la instancia de RamMachineSimulator.
   * @return Valor obtenido de la memoria.
   */
-  virtual long long getValue(RamMachineSimulator& machine) const = 0;
+  virtual long long GetValue(RamMachineSimulator &machine) const = 0;
 
   /**
   * @brief Almacena un nuevo valor en la posición indicada por el modo de direccionamiento.
   * @param machine Referencia a la instancia de RamMachineSimulator.
-  * @param newValue Valor a escribir.
+  * @param new_value Valor a escribir.
   */
-  virtual void setValue(RamMachineSimulator& machine, long long newValue) = 0;
+  virtual void SetValue(RamMachineSimulator &machine, long long new_value) = 0;
 };
 
-#endif
+#endif  // MEMORY_ADDRESSING_MODE_H_

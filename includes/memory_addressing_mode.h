@@ -7,7 +7,7 @@
  * Práctica 2: Experimentación y complejidad computacional  
  * 
  * @authors
- *   Gerard Antony Caramazza Vilá <alu0101229775@ull.edu.es>  
+ *   Gerard Antony Caramazza Vilá <alu0101229775@ull.edu.es>
  *   Álvaro Pérez Ramos <alu0101574042@ull.edu.es>
  * 
  * @date 04/02/2025

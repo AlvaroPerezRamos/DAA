@@ -171,7 +171,7 @@ private:
   std::vector<long long> output_tape_data_;                          ///< Cinta de salida.
   size_t input_tape_position_ = 0;                                   ///< Posición en la cinta de entrada.
   size_t program_counter_ = 0;                                       ///< Contador de programa.
-  size_t executed_instruction_count_ = 0;                            ///< Contador de instrucciones ejecutadas.
+  size_t executed_instruction_count_ = 0;                          ///< Contador de instrucciones ejecutadas.
 };
 
 #endif  // RAM_MACHINE_SIMULATOR_H_

@@ -8,5 +8,5 @@ lee:	read 1
 			write 1
 			jump lee
 fin:	halt
-
-fin: jump fin
+cafa: 
+jump r

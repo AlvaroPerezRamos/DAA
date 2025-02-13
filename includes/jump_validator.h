@@ -5,6 +5,12 @@
 #include <regex>
 #include <vector>
 
+/**
+ * @brief Regural expression to check if an instruction is a jump instruction
+ * having a label
+ */
+// const std::regex kJumpRegex(R"(^\s*(JUMP|JGTZ|JZERO)\s+(\w+)\s*$)");
+
 class JumpValidator {
  public:
   static bool checkJumpLabels(

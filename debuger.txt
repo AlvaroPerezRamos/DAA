@@ -1,8 +1,11 @@
-Instruction: 	LOAD =3
-Instruction: 	STORE 1
-Instruction: 	ADD =2
-Instruction: 	STORE *2
-Instruction: 	WRITE 0
-Instruction: 	WRITE 1
-Instruction: 	WRITE 2
-Instruction: 	HALT
+Label: LEE PC: 0
+Label: FIN PC: 5
+Label: CAFA PC: 6
+Instruction: LEE:	READ 1
+Instruction: 			LOAD 1
+Instruction: 			JZERO FIN
+Instruction: 			WRITE 1
+Instruction: 			JUMP LEE
+Instruction: FIN:	HALT
+Error: CAFA: 
+Instruction: JUMP R

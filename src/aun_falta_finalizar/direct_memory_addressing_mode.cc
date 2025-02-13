@@ -27,6 +27,11 @@
 #include "ram_machine_simulator.h"
 #include <stdexcept>
 
+/**
+ * @brief Obtiene el valor de la dirección directa.
+ * @param machine Referencia a la máquina RAM.
+ * @return Valor almacenado en el registro indicado.
+ */
 long long DirectMemoryAddressingMode::GetValue(RamMachineSimulator &machine) const {
   if (register_index_ == 0) {
     return machine.GetAccumulatorRegister();
@@ -35,6 +40,11 @@ long long DirectMemoryAddressingMode::GetValue(RamMachineSimulator &machine) con
   }
 }
 
+/**
+ * @brief Escribe un valor en la dirección directa.
+ * @param machine Referencia a la máquina RAM.
+ * @param new_value Valor a escribir.
+ */
 void DirectMemoryAddressingMode::SetValue(RamMachineSimulator &machine, long long new_value) {
   if (register_index_ == 0) {
     machine.SetAccumulatorRegister(new_value);

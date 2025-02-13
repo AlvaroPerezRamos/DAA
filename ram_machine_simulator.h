@@ -175,4 +175,3 @@ private:
 };
 
 #endif  // RAM_MACHINE_SIMULATOR_H_
- 

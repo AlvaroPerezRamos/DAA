@@ -3,6 +3,7 @@
 #include "instruction_checker.h"
 #include "jump_validator.h"
 #include "program_loader.h"
+#include "asembler_validator.h"
 
 int main(int argc, char* argv[]) {
   if (argc != 3) {
@@ -35,5 +36,15 @@ int main(int argc, char* argv[]) {
   // Guardar estado en un archivo de depuración
   Debugger::logProgramState("debug.txt", program, labels);
 
+  AssemblerValidator validator;
+  validator.addStrategy(std::make_unique<NoTwoLabelsStrategy>());
+  validator.addStrategy(std::make_unique<NoTwoInstructionsStrategy>());
+
+  if (!validator.validate(program)) {
+    std::cerr << "Errores encontrados en el programa." << std::endl;
+    return 1;
+  }
+
+  std::cout << "Programa validado correctamente." << std::endl;
   return 0;
 }

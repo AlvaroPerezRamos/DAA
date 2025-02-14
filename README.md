@@ -28,5 +28,8 @@ Todas las instrucciones son las siguientes
 ## Compilación y ejecución
 
 ```
-Por hacer
+mkdir -p build
+cd build
+cmake ..
+make
 ```

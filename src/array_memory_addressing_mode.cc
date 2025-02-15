@@ -26,10 +26,20 @@
 #include "array_memory_addressing_mode.h"
 #include "ram_machine_simulator.h"
 
+/**
+ * @brief Obtiene el valor de la dirección de un array.
+ * @param machine Referencia a la máquina RAM.
+ * @return Valor almacenado en la posición del array indicada.
+ */
 long long ArrayMemoryAddressingMode::GetValue(RamMachineSimulator &machine) const {
   return machine.GetRegisterCellValue(register_index_, array_position_);
 }
 
+/**
+ * @brief Escribe un valor en la dirección de un array.
+ * @param machine Referencia a la máquina RAM.
+ * @param new_value Valor a escribir.
+ */
 void ArrayMemoryAddressingMode::SetValue(RamMachineSimulator &machine, long long new_value) {
   machine.SetRegisterCellValue(register_index_, array_position_, new_value);
 }

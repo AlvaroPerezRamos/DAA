@@ -28,18 +28,30 @@
 #include <stdexcept>
 #include <iostream>
 
+/**
+ * @brief Ejecuta la instrucción LOAD.
+ * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ */
 void InstructionLoad::Execute(RamMachineSimulator &machine) {
   long long value = operand_mode_->GetValue(machine);
   machine.SetAccumulatorRegister(value);
   machine.IncrementExecutedInstructionCount();
 }
 
+/**
+ * @brief Ejecuta la instrucción STORE.
+ * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ */
 void InstructionStore::Execute(RamMachineSimulator &machine) {
   long long accumulator_value = machine.GetAccumulatorRegister();
   operand_mode_->SetValue(machine, accumulator_value);
   machine.IncrementExecutedInstructionCount();
 }
 
+/**
+ * @brief Ejecuta la instrucción ADD.
+ * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ */
 void InstructionAdd::Execute(RamMachineSimulator &machine) {
   long long operand_value = operand_mode_->GetValue(machine);
   long long current_accumulator = machine.GetAccumulatorRegister();

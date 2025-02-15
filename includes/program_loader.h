@@ -6,6 +6,9 @@
 #include <regex>
 #include <vector>
 
+/**
+ * @brief Clase para cargar un programa desde un archivo.
+ */
 class ProgramLoader {
  public:
   static void loadProgram(const std::string& file_name,

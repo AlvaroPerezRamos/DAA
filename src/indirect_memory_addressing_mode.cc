@@ -26,6 +26,11 @@
 #include "indirect_memory_addressing_mode.h"
 #include "ram_machine_simulator.h"
 
+/**
+ * @brief Obtiene el valor de la dirección indirecta.
+ * @param machine Referencia a la máquina RAM.
+ * @return Valor almacenado en la posición indicada por el registro.
+ */
 long long IndirectMemoryAddressingMode::GetValue(RamMachineSimulator &machine) const {
   long long real_register_index = machine.GetRegisterCellValue(register_index_, 0);
   if (real_register_index == 0) {
@@ -35,6 +40,11 @@ long long IndirectMemoryAddressingMode::GetValue(RamMachineSimulator &machine) c
   }
 }
 
+/**
+ * @brief Escribe un valor en la dirección indirecta.
+ * @param machine Referencia a la máquina RAM.
+ * @param new_value Valor a escribir.
+ */
 void IndirectMemoryAddressingMode::SetValue(RamMachineSimulator &machine, long long new_value) {
   long long real_register_index = machine.GetRegisterCellValue(register_index_, 0);
   if (real_register_index == 0) {

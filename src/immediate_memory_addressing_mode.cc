@@ -26,6 +26,11 @@
 #include "immediate_memory_addressing_mode.h"
 #include "ram_machine_simulator.h"
 
+/**
+ * @brief Obtiene el valor inmediato.
+ * @param machine Referencia a la máquina RAM.
+ * @return Valor inmediato.
+ */
 long long ImmediateMemoryAddressingMode::GetValue(RamMachineSimulator & /*machine*/) const {
   return immediate_value_;
 }

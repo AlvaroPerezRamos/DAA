@@ -27,6 +27,11 @@
 #include "ram_machine_simulator.h"
 #include <stdexcept>
 
+/**
+ * @brief Ejecuta la instrucción JUMP.
+ * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ * @throws std::runtime_error Si la etiqueta no existe.
+ */
 void InstructionJump::Execute(RamMachineSimulator &machine) {
   if (!machine.HasLabel(label_)) {
     throw std::runtime_error("Etiqueta no encontrada: " + label_);
@@ -36,6 +41,11 @@ void InstructionJump::Execute(RamMachineSimulator &machine) {
   machine.IncrementExecutedInstructionCount();
 }
 
+/**
+ * @brief Ejecuta la instrucción JZERO.
+ * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ * @throws std::runtime_error Si la etiqueta no existe.
+ */
 void InstructionJZero::Execute(RamMachineSimulator &machine) {
   if (machine.GetAccumulatorRegister() == 0) {
     if (!machine.HasLabel(label_)) {
@@ -47,6 +57,11 @@ void InstructionJZero::Execute(RamMachineSimulator &machine) {
   machine.IncrementExecutedInstructionCount();
 }
 
+/**
+ * @brief Ejecuta la instrucción JGTZ.
+ * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ * @throws std::runtime_error Si la etiqueta no existe.
+ */
 void InstructionJgtz::Execute(RamMachineSimulator &machine) {
   if (machine.GetAccumulatorRegister() > 0) {
     if (!machine.HasLabel(label_)) {
@@ -58,6 +73,10 @@ void InstructionJgtz::Execute(RamMachineSimulator &machine) {
   machine.IncrementExecutedInstructionCount();
 }
 
+/**
+ * @brief Ejecuta la instrucción HALT.
+ * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ */
 void InstructionHalt::Execute(RamMachineSimulator &machine) {
   machine.SetProgramCounter(machine.GetProgramInstructionsCount());
   machine.IncrementExecutedInstructionCount();

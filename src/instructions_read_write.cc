@@ -29,12 +29,20 @@
 #include <iostream>
 
 void InstructionRead::Execute(RamMachineSimulator &machine) {
+  // Comprobación: no se permite usar R0 como operando en READ.
+  if (operand_mode_->UsesRegisterZero()) {
+    throw std::runtime_error("Error: No se permite usar R0 como operando en READ.");
+  }
   long long input_value = machine.ReadFromInputTape();
   operand_mode_->SetValue(machine, input_value);
   machine.IncrementExecutedInstructionCount();
 }
 
 void InstructionWrite::Execute(RamMachineSimulator &machine) {
+  // Comprobación: no se permite usar R0 como operando en WRITE.
+  if (operand_mode_->UsesRegisterZero()) {
+    throw std::runtime_error("Error: No se permite usar R0 como operando en WRITE.");
+  }
   long long value_to_write = operand_mode_->GetValue(machine);
   machine.WriteToOutputTape(value_to_write);
   machine.IncrementExecutedInstructionCount();

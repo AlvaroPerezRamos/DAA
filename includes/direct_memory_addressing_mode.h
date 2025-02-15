@@ -56,6 +56,12 @@ public:
   */
   void SetValue(RamMachineSimulator &machine, long long new_value) override;
 
+  /**
+   * @brief Determina si se está utilizando el registro 0.
+   * @return true si register_index_ es 0, false en caso contrario.
+   */
+  bool UsesRegisterZero() const override { return (register_index_ == 0); }
+
 private:
   int register_index_;  ///< Índice del registro a usar.
 };

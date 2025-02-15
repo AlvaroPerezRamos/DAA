@@ -12,7 +12,7 @@
  * 
  * @date 04/02/2025
  * 
- * @file instructions_jumps.cpp
+ * @file instructions_jumps.cc
  * @brief Implementa las instrucciones JUMP, JZERO, JGTZ y HALT para la máquina RAM.
  * 
  * Historial de revisiones:

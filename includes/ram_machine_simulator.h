@@ -41,7 +41,9 @@ public:
   * @brief Constructor.
   * @param number_of_registers Número inicial de registros.
   */
-  explicit RamMachineSimulator(size_t number_of_registers = 100);
+  explicit RamMachineSimulator(size_t number_of_registers = 100) {
+    register_memory_.resize(number_of_registers);
+  }
 
   /**
   * @brief Obtiene el valor del acumulador.

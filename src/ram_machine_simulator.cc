@@ -18,6 +18,7 @@
  * @copyright © Copyright 2025. Todos los derechos reservados.
  */
 #include "ram_machine_simulator.h"
+#include <fstream>
 
 long long RamMachineSimulator::GetAccumulatorRegister() const {
   return accumulator_register_;
@@ -77,4 +78,59 @@ long long RamMachineSimulator::ReadFromInputTape() {
 
 void RamMachineSimulator::WriteToOutputTape(long long value) {
   output_tape_data_.push_back(value);
+}
+
+bool RamMachineSimulator::HasLabel(const std::string &label) const {
+  return label_to_index_map_.find(label) != label_to_index_map_.end();
+}
+
+size_t RamMachineSimulator::GetInstructionIndexForLabel(
+    const std::string &label) const {
+  auto it = label_to_index_map_.find(label);
+  if (it == label_to_index_map_.end()) {
+    throw std::runtime_error("Label not found: " + label);
+  }
+  return it->second;
+}
+
+void RamMachineSimulator::AddLabel(const std::string &label, size_t instruction_index) {
+  if (HasLabel(label)) {
+    throw std::runtime_error("Duplicate label: " + label);
+  }
+  label_to_index_map_[label] = instruction_index;
+}
+
+void RamMachineSimulator::LoadInputTapeFromFile(const std::string &filename) {
+  std::ifstream fin(filename);
+  if (!fin.is_open()) {
+    throw std::runtime_error("Could not open input tape file: " + filename);
+  }
+  long long value;
+  while (fin >> value) {
+    input_tape_data_.push_back(value);
+  }
+  fin.close();
+}
+
+void RamMachineSimulator::SaveOutputTapeToFile(const std::string &filename) {
+  std::ofstream fout(filename);
+  if (!fout.is_open()) {
+    throw std::runtime_error("Could not open output tape file: " + filename);
+  }
+  for (long long value : output_tape_data_) {
+    fout << value << std::endl;
+  }
+  fout.close();
+}
+
+void RamMachineSimulator::ExecuteProgram() {
+  program_counter_ = 0;
+  executed_instruction_count_ = 0;
+  while (program_counter_ < program_instructions_.size()) {
+    program_instructions_[program_counter_]->Execute(*this);
+  }
+}
+
+size_t RamMachineSimulator::GetExecutedInstructionCount() const {
+  return executed_instruction_count_;
 }

@@ -324,3 +324,41 @@ void ProgramLoader::loadProgram(
   }
   std::cout << "Program loaded successfully" << std::endl;
 }
+
+void funciona(std::string input_file, std::string output_file,
+              std::vector<std::string>& program,
+              std::vector<std::pair<std::string, int>>& labels) {
+  // Procesar el archivo
+  FileProcessor::processFile("input.txt", "output.txt");
+
+  // Cargar el programa
+  ProgramLoader::loadProgram("output.txt", program, labels);
+
+  // Validar instrucciones
+  for (const auto& instruction : program) {
+    if (!InstructionChecker::isValidInstruction(instruction)) {
+      std::cerr << "Error: Invalid instruction -> " << instruction << std::endl;
+      return;
+    }
+  }
+
+  // Validar etiquetas en saltos
+  if (!JumpValidator::checkJumpLabels(program, labels)) {
+    return;
+  }
+
+  // Guardar estado en un archivo de depuración
+  Debugger::logProgramState("debug.txt", program, labels);
+
+  AssemblerValidator validator;
+  validator.addStrategy(std::make_unique<NoTwoLabelsStrategy>());
+  validator.addStrategy(std::make_unique<NoTwoInstructionsStrategy>());
+  validator.addStrategy(std::make_unique<NoInstructiosLabelStrategy>());
+
+  if (!validator.validate(program)) {
+    std::cerr << "Errores encontrados en el programa." << std::endl;
+    return;
+  }
+
+  std::cout << "Programa validado correctamente." << std::endl;
+}

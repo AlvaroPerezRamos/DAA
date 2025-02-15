@@ -63,3 +63,18 @@ void RamMachineSimulator::AddInstruction(std::unique_ptr<IInstruction> instructi
 size_t RamMachineSimulator::GetProgramInstructionsCount() const {
   return program_instructions_.size();
 }
+
+void RamMachineSimulator::IncrementExecutedInstructionCount() {
+  executed_instruction_count_++;
+}
+
+long long RamMachineSimulator::ReadFromInputTape() {
+    if (input_tape_position_ >= input_tape_data_.size()) {
+    throw std::runtime_error("Input tape is empty");
+  }
+  return input_tape_data_[input_tape_position_++];
+}
+
+void RamMachineSimulator::WriteToOutputTape(long long value) {
+  output_tape_data_.push_back(value);
+}

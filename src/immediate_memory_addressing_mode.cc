@@ -12,7 +12,7 @@
  * 
  * @date 04/02/2025 
  * 
- * @file immediate_memory_addressing_mode.cpp
+ * @file immediate_memory_addressing_mode.cc
  * @brief Implementa el modo de direccionamiento inmediato (constante).
  * 
  * Historial de revisiones:

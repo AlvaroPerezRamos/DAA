@@ -12,7 +12,7 @@
  * 
  * @date 04/02/2025
  * 
- * @file instructions_load_store_add.cpp
+ * @file instructions_load_store_add.cc
  * @brief Implementa las instrucciones LOAD, STORE y ADD para la máquina RAM.
  * 
  * Historial de revisiones:

@@ -12,7 +12,7 @@
  * 
  * @date 04/02/2025
  * 
- * @file array_memory_addressing_mode.cpp
+ * @file array_memory_addressing_mode.cc
  * @brief Implementa el modo de direccionamiento de arrays.
  * 
  * Historial de revisiones:

@@ -12,7 +12,7 @@
  * 
  * @date 04/02/2025 
  * 
- * @file indirect_memory_addressing_mode.cpp
+ * @file indirect_memory_addressing_mode.cc
  * @brief Implementa el modo de direccionamiento indirecto.
  * 
  * Historial de revisiones:

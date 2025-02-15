@@ -12,7 +12,7 @@
  * 
  * @date 04/02/2025
  * 
- * @file instructions_sub_mul_div.cpp
+ * @file instructions_sub_mul_div.cc
  * @brief Implementa las instrucciones SUB, MUL y DIV para la máquina RAM.
  * 
  * Historial de revisiones:

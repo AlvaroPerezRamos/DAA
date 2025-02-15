@@ -53,6 +53,12 @@ public:
   * @param new_value Valor a escribir.
   */
   virtual void SetValue(RamMachineSimulator &machine, long long new_value) = 0;
+
+  /**
+   * @brief Determina si el modo de direccionamiento utiliza el registro 0.
+   * @return true si utiliza R0, false en caso contrario.
+   */
+  virtual bool UsesRegisterZero() const = 0;
 };
 
 #endif  // MEMORY_ADDRESSING_MODE_H_

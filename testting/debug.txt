@@ -1,11 +1,8 @@
 Label: LEE PC: 0
 Label: FIN PC: 5
-Label: CAFA PC: 6
 Instruction: LEE:	READ 1
 Instruction: 			LOAD 1
 Instruction: 			JZERO FIN
 Instruction: 			WRITE 1
 Instruction: 			JUMP LEE
 Instruction: FIN:	HALT
-Error: CAFA: 
-Instruction: JUMP R

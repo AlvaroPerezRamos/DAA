@@ -1,9 +1,4 @@
-#include "asembler_validator.h"
-#include "debugger.h"
-#include "file_processor.h"
-#include "instruction_checker.h"
-#include "jump_validator.h"
-#include "program_loader.h"
+#include "TodoCorrecto.h"
 
 int main(int argc, char* argv[]) {
   if (argc != 3) {

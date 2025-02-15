@@ -1,16 +1,16 @@
 /** 
- * Universidad de La Laguna  
- * Escuela Superior de Ingeniería y Tecnología  
- * Grado en Ingeniería Informática  
- * Asignatura: Diseño y Análisis de Algoritmos  
- * Curso: 3º  
- * Práctica 2: Experimentación y complejidad computacional  
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Asignatura: Diseño y Análisis de Algoritmos
+ * Curso: 3º
+ * Práctica 2: Experimentación y complejidad computacional
  * 
  * @authors
  *   Gerard Antony Caramazza Vilá <alu0101229775@ull.edu.es>
  *   Álvaro Pérez Ramos <alu0101574042@ull.edu.es>
  * 
- * @date 04/02/2025 
+ * @date 04/02/2025
  * 
  * @file ram_machine_simulator.h
  * @brief Declara la clase principal que simula la máquina RAM, incluyendo memoria, cintas de E/S y programa.
@@ -171,7 +171,7 @@ private:
   std::vector<long long> output_tape_data_;                          ///< Cinta de salida.
   size_t input_tape_position_ = 0;                                   ///< Posición en la cinta de entrada.
   size_t program_counter_ = 0;                                       ///< Contador de programa.
-  size_t executed_instruction_count_ = 0;                          ///< Contador de instrucciones ejecutadas.
+  size_t executed_instruction_count_ = 0;                            ///< Contador de instrucciones ejecutadas.
 };
 
 #endif  // RAM_MACHINE_SIMULATOR_H_

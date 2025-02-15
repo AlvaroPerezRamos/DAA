@@ -13,22 +13,27 @@
  * @date 04/02/2025
  *
  * @file ram_machine_simulator.h
- * @brief 
+ * @brief
  *
  * @copyright © Copyright 2025. Todos los derechos reservados.
  */
 #include "ram_machine_simulator.h"
+
 #include <fstream>
+#include <iostream>
 
 long long RamMachineSimulator::GetAccumulatorRegister() const {
-  return accumulator_register_;
+  // return accumulator_register_;
+  return register_memory_[0][0];
 }
 
 void RamMachineSimulator::SetAccumulatorRegister(long long value) {
   accumulator_register_ = value;
+  register_memory_[0][0] = value;
 }
 
-long long RamMachineSimulator::GetRegisterCellValue(size_t register_index, size_t cell_index) const {
+long long RamMachineSimulator::GetRegisterCellValue(size_t register_index,
+                                                    size_t cell_index) const {
   if (register_index >= register_memory_.size()) {
     throw std::out_of_range("Invalid register index");
   }
@@ -38,7 +43,9 @@ long long RamMachineSimulator::GetRegisterCellValue(size_t register_index, size_
   return register_memory_[register_index][cell_index];
 }
 
-void RamMachineSimulator::SetRegisterCellValue(size_t register_index, size_t cell_index, long long value) {
+void RamMachineSimulator::SetRegisterCellValue(size_t register_index,
+                                               size_t cell_index,
+                                               long long value) {
   if (register_index >= register_memory_.size()) {
     throw std::out_of_range("Invalid register index");
   }
@@ -56,8 +63,8 @@ void RamMachineSimulator::SetProgramCounter(size_t new_pc) {
   program_counter_ = new_pc;
 }
 
-
-void RamMachineSimulator::AddInstruction(std::unique_ptr<IInstruction> instruction) {
+void RamMachineSimulator::AddInstruction(
+    std::unique_ptr<IInstruction> instruction) {
   program_instructions_.push_back(std::move(instruction));
 }
 
@@ -70,7 +77,7 @@ void RamMachineSimulator::IncrementExecutedInstructionCount() {
 }
 
 long long RamMachineSimulator::ReadFromInputTape() {
-    if (input_tape_position_ >= input_tape_data_.size()) {
+  if (input_tape_position_ >= input_tape_data_.size()) {
     throw std::runtime_error("Input tape is empty");
   }
   return input_tape_data_[input_tape_position_++];
@@ -93,7 +100,8 @@ size_t RamMachineSimulator::GetInstructionIndexForLabel(
   return it->second;
 }
 
-void RamMachineSimulator::AddLabel(const std::string &label, size_t instruction_index) {
+void RamMachineSimulator::AddLabel(const std::string &label,
+                                   size_t instruction_index) {
   if (HasLabel(label)) {
     throw std::runtime_error("Duplicate label: " + label);
   }
@@ -127,7 +135,12 @@ void RamMachineSimulator::ExecuteProgram() {
   program_counter_ = 0;
   executed_instruction_count_ = 0;
   while (program_counter_ < program_instructions_.size()) {
+    size_t current_pc = program_counter_;
     program_instructions_[program_counter_]->Execute(*this);
+    if (program_counter_ == current_pc) {
+      // Si la instrucción no modificó el PC, lo incrementamos.
+      ++program_counter_;
+    }
   }
 }
 

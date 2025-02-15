@@ -26,7 +26,6 @@
 #include "instructions_load_store_add.h"
 #include "ram_machine_simulator.h"
 #include <stdexcept>
-#include <iostream>
 
 /**
  * @brief Ejecuta la instrucción LOAD.
@@ -43,10 +42,6 @@ void InstructionLoad::Execute(RamMachineSimulator &machine) {
  * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
  */
 void InstructionStore::Execute(RamMachineSimulator &machine) {
-  // Comprobación: no se permite usar R0 como operando en STORE.
-  if (operand_mode_->UsesRegisterZero()) {
-    throw std::runtime_error("Error: No se permite usar R0 como operando en STORE.");
-  }
   long long accumulator_value = machine.GetAccumulatorRegister();
   operand_mode_->SetValue(machine, accumulator_value);
   machine.IncrementExecutedInstructionCount();

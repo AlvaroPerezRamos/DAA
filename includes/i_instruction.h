@@ -43,6 +43,7 @@ public:
   * @param machine Referencia a la instancia de RamMachineSimulator.
   */
   virtual void Execute(RamMachineSimulator &machine) = 0;
+  
 };
 
 #endif  // I_INSTRUCTION_H_

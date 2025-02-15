@@ -35,6 +35,12 @@ long long ImmediateMemoryAddressingMode::GetValue(RamMachineSimulator & /*machin
   return immediate_value_;
 }
 
+/**
+ * @brief No permite modificar el valor inmediato.
+ * @param machine Referencia a la máquina RAM.
+ * @param new_value Valor a escribir (sin efecto).
+ * @throws std::runtime_error Si se intenta modificar un operando inmediato.
+ */
 void ImmediateMemoryAddressingMode::SetValue(RamMachineSimulator & /*machine*/, long long /*new_value*/) {
   throw std::runtime_error("Error: No se puede modificar un operando inmediato.");
 }

@@ -31,6 +31,7 @@
 /**
  * @brief Ejecuta la instrucción READ.
  * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ * @throws std::runtime_error Si se intenta usar R0 como operando.
  */
 void InstructionRead::Execute(RamMachineSimulator &machine) {
   // Comprobación: no se permite usar R0 como operando en READ.
@@ -45,6 +46,7 @@ void InstructionRead::Execute(RamMachineSimulator &machine) {
 /**
  * @brief Ejecuta la instrucción WRITE.
  * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ * @throws std::runtime_error Si se intenta usar R0 como operando.
  */
 void InstructionWrite::Execute(RamMachineSimulator &machine) {
   // Comprobación: no se permite usar R0 como operando en WRITE.

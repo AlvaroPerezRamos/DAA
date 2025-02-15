@@ -31,6 +31,7 @@
 /**
  * @brief Ejecuta la instrucción SUB.
  * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ * @throws std::runtime_error Si se intenta modificar un operando inmediato.
  */
 void InstructionSub::Execute(RamMachineSimulator &machine) {
   long long operand_value = operand_mode_->GetValue(machine);
@@ -42,6 +43,7 @@ void InstructionSub::Execute(RamMachineSimulator &machine) {
 /**
  * @brief Ejecuta la instrucción MUL.
  * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ * @throws std::runtime_error Si se intenta dividir por 0.
  */
 void InstructionMul::Execute(RamMachineSimulator &machine) {
   long long operand_value = operand_mode_->GetValue(machine);
@@ -53,6 +55,7 @@ void InstructionMul::Execute(RamMachineSimulator &machine) {
 /**
  * @brief Ejecuta la instrucción DIV.
  * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ * @throws std::runtime_error Si se intenta dividir por 0.
  */
 void InstructionDiv::Execute(RamMachineSimulator &machine) {
   long long operand_value = operand_mode_->GetValue(machine);

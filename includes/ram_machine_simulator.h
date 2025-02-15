@@ -41,9 +41,12 @@ public:
   * @brief Constructor.
   * @param number_of_registers Número inicial de registros.
   */
-  explicit RamMachineSimulator(size_t number_of_registers = 100) {
-    register_memory_.resize(number_of_registers);
-  }
+ explicit RamMachineSimulator(size_t number_of_registers = 100) {
+   register_memory_.resize(number_of_registers);
+   for (auto &reg : register_memory_) {
+     reg.resize(1, 0LL);
+   }
+ }
 
   /**
   * @brief Obtiene el valor del acumulador.
@@ -164,6 +167,14 @@ public:
   */
   size_t GetExecutedInstructionCount() const;
 
+  /**
+   * Get instruction 
+   * @param index
+   * @return 
+   */
+  IInstruction* GetInstruction(size_t index) const {
+    return program_instructions_[index].get();
+  }
 private:
   std::vector<std::vector<long long>> register_memory_;              ///< Memoria de registros.
   long long accumulator_register_ = 0;                               ///< Acumulador (R0).

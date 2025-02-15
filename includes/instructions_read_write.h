@@ -69,7 +69,7 @@ public:
   * @param machine Referencia a la máquina RAM.
   */
   void Execute(RamMachineSimulator &machine) override;
-
+  
 private:
   std::unique_ptr<IMemoryAddressingMode> operand_mode_;
 };

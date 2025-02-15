@@ -1,0 +1,41 @@
+/** 
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Asignatura: Diseño y Análisis de Algoritmos
+ * Curso: 3º
+ * Práctica 2: Experimentación y complejidad computacional
+ * 
+ * @authors
+ *   Gerard Antony Caramazza Vilá <alu0101229775@ull.edu.es>
+ *   Álvaro Pérez Ramos <alu0101574042@ull.edu.es>
+ * 
+ * @date 04/02/2025
+ * 
+ * @file instructions_read_write.cc
+ * @brief Implementa las instrucciones READ y WRITE para la máquina RAM.
+ * 
+ * Historial de revisiones:
+ *   - 04/02/2025 - Creación del archivo.
+ * 
+ * @see instructions_read_write.h
+ * 
+ * @copyright © Copyright 2025. Todos los derechos reservados.
+ */
+
+#include "instructions_read_write.h"
+#include "ram_machine_simulator.h"
+#include <stdexcept>
+#include <iostream>
+
+void InstructionRead::Execute(RamMachineSimulator &machine) {
+  long long input_value = machine.ReadFromInputTape();
+  operand_mode_->SetValue(machine, input_value);
+  machine.IncrementExecutedInstructionCount();
+}
+
+void InstructionWrite::Execute(RamMachineSimulator &machine) {
+  long long value_to_write = operand_mode_->GetValue(machine);
+  machine.WriteToOutputTape(value_to_write);
+  machine.IncrementExecutedInstructionCount();
+}

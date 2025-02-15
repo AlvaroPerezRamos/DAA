@@ -56,6 +56,11 @@ public:
   */
   void SetValue(RamMachineSimulator &machine, long long new_value) override;
 
+  /**
+   * @brief Devuelve false ya que un operando inmediato no utiliza registro.
+   */
+  bool UsesRegisterZero() const override { return false; }
+
 private:
   long long immediate_value_;  ///< Valor inmediato.
 };

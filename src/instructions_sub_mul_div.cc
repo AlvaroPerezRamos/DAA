@@ -28,6 +28,10 @@
 #include <stdexcept>
 #include <iostream>
 
+/**
+ * @brief Ejecuta la instrucción SUB.
+ * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ */
 void InstructionSub::Execute(RamMachineSimulator &machine) {
   long long operand_value = operand_mode_->GetValue(machine);
   long long current_accumulator = machine.GetAccumulatorRegister();
@@ -35,6 +39,10 @@ void InstructionSub::Execute(RamMachineSimulator &machine) {
   machine.IncrementExecutedInstructionCount();
 }
 
+/**
+ * @brief Ejecuta la instrucción MUL.
+ * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ */
 void InstructionMul::Execute(RamMachineSimulator &machine) {
   long long operand_value = operand_mode_->GetValue(machine);
   long long current_accumulator = machine.GetAccumulatorRegister();
@@ -42,6 +50,10 @@ void InstructionMul::Execute(RamMachineSimulator &machine) {
   machine.IncrementExecutedInstructionCount();
 }
 
+/**
+ * @brief Ejecuta la instrucción DIV.
+ * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ */
 void InstructionDiv::Execute(RamMachineSimulator &machine) {
   long long operand_value = operand_mode_->GetValue(machine);
   if (operand_value == 0) {

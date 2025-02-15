@@ -28,6 +28,10 @@
 #include <stdexcept>
 #include <iostream>
 
+/**
+ * @brief Ejecuta la instrucción READ.
+ * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ */
 void InstructionRead::Execute(RamMachineSimulator &machine) {
   // Comprobación: no se permite usar R0 como operando en READ.
   if (operand_mode_->UsesRegisterZero()) {
@@ -38,6 +42,10 @@ void InstructionRead::Execute(RamMachineSimulator &machine) {
   machine.IncrementExecutedInstructionCount();
 }
 
+/**
+ * @brief Ejecuta la instrucción WRITE.
+ * @param machine Máquina RAM sobre la que se ejecuta la instrucción.
+ */
 void InstructionWrite::Execute(RamMachineSimulator &machine) {
   // Comprobación: no se permite usar R0 como operando en WRITE.
   if (operand_mode_->UsesRegisterZero()) {

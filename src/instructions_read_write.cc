@@ -26,7 +26,6 @@
 #include "instructions_read_write.h"
 #include "ram_machine_simulator.h"
 #include <stdexcept>
-#include <iostream>
 
 /**
  * @brief Ejecuta la instrucción READ.

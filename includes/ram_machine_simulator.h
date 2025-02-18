@@ -41,10 +41,10 @@ public:
   * @brief Constructor.
   * @param number_of_registers Número inicial de registros.
   */
- explicit RamMachineSimulator(size_t number_of_registers = 100) {
+ explicit RamMachineSimulator(size_t number_of_registers = 100, size_t number_of_cells = 0) {
    register_memory_.resize(number_of_registers);
    for (auto &reg : register_memory_) {
-     reg.resize(1, 0LL);
+     reg.resize(number_of_cells);
    }
  }
 
@@ -69,6 +69,16 @@ public:
   */
   long long GetRegisterCellValue(size_t register_index, size_t cell_index) const;
 
+  /**
+   * @brief Obtiene el valor almacenado en un registro.
+   * @param register_index Índice del registro.
+   * @return Valor almacenado.
+   * @throws std::out_of_range Si el índice del registro es inválido.
+   */
+  long long GetRegisterValue(size_t register_index) const {
+    return GetRegisterCellValue(register_index, 0);
+  }
+  
   /**
   * @brief Asigna un valor a una celda específica de un registro.
   * @param register_index Índice del registro.

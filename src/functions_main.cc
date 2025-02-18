@@ -79,37 +79,45 @@ bool ParseProgramLine(const std::string &line, ParsedLine &parsed) {
  */
 std::unique_ptr<IMemoryAddressingMode> CreateMemoryAddressingMode(
     const std::string &operand) {
-  if (operand.empty()) {
-    return nullptr;
-  }
-  if (operand[0] == '=') {
-    long long value = std::stoll(operand.substr(1));
-    return std::make_unique<ImmediateMemoryAddressingMode>(value);
-  } else if (operand[0] == '*') {
-    long long reg_index = std::stoll(operand.substr(1));
-    return std::make_unique<IndirectMemoryAddressingMode>(
-        static_cast<int>(reg_index));
-  } else {
+  if (operand.empty()) return nullptr;
+
+  try {
+    if (operand[0] == '=') {
+      // Modo inmediato: =valor
+      return std::make_unique<ImmediateMemoryAddressingMode>(
+          std::stoll(operand.substr(1)));
+    }
+    if (operand[0] == '*') {
+      // Modo indirecto: *registro
+      return std::make_unique<IndirectMemoryAddressingMode>(
+          std::stoi(operand.substr(1)));
+    }
+
     size_t bracket_pos = operand.find('[');
     if (bracket_pos != std::string::npos) {
+      // Modo array: base[índice]
       int base_register = std::stoi(operand.substr(0, bracket_pos));
+
       size_t close_pos = operand.find(']', bracket_pos + 1);
       if (close_pos == std::string::npos) {
         throw std::runtime_error("Error de sintaxis en el modo array: " +
                                  operand);
       }
-      int array_pos = std::stoi(
-          operand.substr(bracket_pos + 1, close_pos - (bracket_pos + 1)));
-      return std::make_unique<ArrayMemoryAddressingMode>(base_register,
-                                                         array_pos);
-    } else {
-      long long reg_index = std::stoll(operand);
-      return std::make_unique<DirectMemoryAddressingMode>(
-          static_cast<int>(reg_index));
+
+      int pos_register = std::stoi(operand.substr(bracket_pos + 1,
+                                                  close_pos - bracket_pos - 1));
+
+      return std::make_unique<ArrayMemoryAddressingMode>(base_register, pos_register);
     }
+
+    // Modo directo: registro
+    return std::make_unique<DirectMemoryAddressingMode>(std::stoi(operand));
+
+  } catch (const std::exception &e) {
+    throw std::runtime_error("Error al procesar el operando: " + operand +
+                             " (" + e.what() + ")");
   }
 }
-
 /**
  * @brief Crea la instrucción adecuada a partir del nombre de la instrucción y
  * el operando.

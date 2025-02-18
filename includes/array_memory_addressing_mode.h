@@ -41,7 +41,7 @@ public:
   * @param pos Posición del array dentro del registro.
   */
   ArrayMemoryAddressingMode(int reg_idx, int pos)
-      : register_index_(reg_idx), array_position_(pos) {}
+      : register_index_(reg_idx), pointer_position_reg_(pos) {}
 
   /**
   * @brief Obtiene el valor almacenado en la celda especificada.
@@ -65,7 +65,7 @@ public:
 
 private:
   int register_index_;   ///< Índice del registro base.
-  int array_position_;   ///< Posición del array.
+  int pointer_position_reg_;   ///< Posición del array dentro del registro dado por un registro.
 };
 
 #endif  // ARRAY_MEMORY_ADDRESSING_MODE_H_

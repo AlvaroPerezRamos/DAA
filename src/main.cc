@@ -41,7 +41,7 @@ int main(int argc, char* argv[]) {
     std::string program_filename   = argv[1];
     std::string input_tape_filename = argv[2];
     std::string output_tape_filename = argv[3];
-    RamMachineSimulator machine(100);
+    RamMachineSimulator machine(100, input_tape_filename.size());
     LoadProgramFromFile(program_filename, machine);
     machine.LoadInputTapeFromFile(input_tape_filename);
     machine.ExecuteProgram();

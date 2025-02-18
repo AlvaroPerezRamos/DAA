@@ -30,5 +30,5 @@ void LoadProgramFromFile(const std::string &filename,
                          RamMachineSimulator &machine);
 std::unique_ptr<IInstruction> CreateInstructionFromOperation(
     const std::string &instruction, const std::string &operand);
-
+int GetInputTapeSize(const std::string &filename);
 #endif  // FUNCTIONS_MAIN_H_

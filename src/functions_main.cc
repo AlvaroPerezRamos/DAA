@@ -1,4 +1,7 @@
 #include "functions_main.h"
+#include <memory>
+#include <string>
+#include <unordered_set>
 
 /**
  * @brief Convierte una cadena a mayúsculas.
@@ -127,50 +130,35 @@ std::unique_ptr<IMemoryAddressingMode> CreateMemoryAddressingMode(
  */
 std::unique_ptr<IInstruction> CreateInstructionFromOperation(
     const std::string &instruction, const std::string &operand) {
-  if (instruction == "LOAD") {
+  static const std::unordered_set<std::string> memoryInstructions = {
+      "LOAD", "STORE", "ADD", "SUB", "MUL", "DIV", "READ", "WRITE"};
+
+  if (memoryInstructions.count(instruction)) {
     auto mode = CreateMemoryAddressingMode(operand);
-    return std::make_unique<InstructionLoad>(std::move(mode));
+    if (instruction == "LOAD")
+      return std::make_unique<InstructionLoad>(std::move(mode));
+    if (instruction == "STORE")
+      return std::make_unique<InstructionStore>(std::move(mode));
+    if (instruction == "ADD")
+      return std::make_unique<InstructionAdd>(std::move(mode));
+    if (instruction == "SUB")
+      return std::make_unique<InstructionSub>(std::move(mode));
+    if (instruction == "MUL")
+      return std::make_unique<InstructionMul>(std::move(mode));
+    if (instruction == "DIV")
+      return std::make_unique<InstructionDiv>(std::move(mode));
+    if (instruction == "READ")
+      return std::make_unique<InstructionRead>(std::move(mode));
+    if (instruction == "WRITE")
+      return std::make_unique<InstructionWrite>(std::move(mode));
   }
-  if (instruction == "STORE") {
-    auto mode = CreateMemoryAddressingMode(operand);
-    return std::make_unique<InstructionStore>(std::move(mode));
-  }
-  if (instruction == "ADD") {
-    auto mode = CreateMemoryAddressingMode(operand);
-    return std::make_unique<InstructionAdd>(std::move(mode));
-  }
-  if (instruction == "SUB") {
-    auto mode = CreateMemoryAddressingMode(operand);
-    return std::make_unique<InstructionSub>(std::move(mode));
-  }
-  if (instruction == "MUL") {
-    auto mode = CreateMemoryAddressingMode(operand);
-    return std::make_unique<InstructionMul>(std::move(mode));
-  }
-  if (instruction == "DIV") {
-    auto mode = CreateMemoryAddressingMode(operand);
-    return std::make_unique<InstructionDiv>(std::move(mode));
-  }
-  if (instruction == "READ") {
-    auto mode = CreateMemoryAddressingMode(operand);
-    return std::make_unique<InstructionRead>(std::move(mode));
-  }
-  if (instruction == "WRITE") {
-    auto mode = CreateMemoryAddressingMode(operand);
-    return std::make_unique<InstructionWrite>(std::move(mode));
-  }
-  if (instruction == "JUMP") {
-    return std::make_unique<InstructionJump>(operand);
-  }
-  if (instruction == "JZERO") {
+
+  if (instruction == "JUMP") return std::make_unique<InstructionJump>(operand);
+  if (instruction == "JZERO")
     return std::make_unique<InstructionJZero>(operand);
-  }
-  if (instruction == "JGTZ") {
-    return std::make_unique<InstructionJgtz>(operand);
-  }
-  if (instruction == "HALT") {
-    return std::make_unique<InstructionHalt>();
-  }
+  if (instruction == "JGTZ") return std::make_unique<InstructionJgtz>(operand);
+  if (instruction == "HALT") return std::make_unique<InstructionHalt>();
+
   return nullptr;
 }
 
@@ -213,4 +201,28 @@ void LoadProgramFromFile(const std::string &filename,
     }
   }
   fin.close();
+}
+
+/**
+ * @brief Obtiene el tamaño de la cinta de entrada.
+ * @param filename Nombre del fichero de cinta de entrada.
+ * @return Tamaño de la cinta de entrada.
+ * @throws std::runtime_error Si no se puede abrir el fichero.
+ */
+int GetInputTapeSize(const std::string &filename) {
+  std::ifstream input_tape_file(filename);
+  if (!input_tape_file.is_open()) {
+    throw std::runtime_error(
+        "No se pudo abrir el fichero de cinta de entrada.");
+  }
+  int size = 0;
+  while (!input_tape_file.eof()) {
+    long long value;
+    input_tape_file >> value;
+    if (!input_tape_file.fail()) {
+      size++;
+    }
+  }
+  input_tape_file.close();
+  return size;
 }

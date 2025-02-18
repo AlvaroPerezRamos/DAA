@@ -25,7 +25,6 @@
 
 #include "array_memory_addressing_mode.h"
 #include "ram_machine_simulator.h"
-#include <iostream>
 
 /**
  * @brief Obtiene el valor de la dirección de un array.
@@ -34,7 +33,6 @@
  */
 long long ArrayMemoryAddressingMode::GetValue(RamMachineSimulator &machine) const {
   auto array_position = machine.GetRegisterValue(pointer_position_reg_);
-  // std::cout << "ArrayMemoryAddressingMode: " << machine.GetRegisterCellValue(register_index_, array_position) << std::endl;
   return machine.GetRegisterCellValue(register_index_, array_position);
 }
 

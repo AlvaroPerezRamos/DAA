@@ -49,10 +49,7 @@ void RamMachineSimulator::SetRegisterCellValue(size_t register_index,
   if (register_index >= register_memory_.size()) {
     throw std::out_of_range("Invalid register index");
   }
-  std::cout << "SetRegisterCellValue: " << register_index << " " << cell_index << " " << value << std::endl;
   if (cell_index >= register_memory_[register_index].size()) {
-    std::cout << "Cell index: " << cell_index << std::endl;
-    std::cout << "Register size: " << register_memory_[register_index].size() << std::endl;
     throw std::out_of_range("Invalid cell index");
   }
   register_memory_[register_index][cell_index] = value;

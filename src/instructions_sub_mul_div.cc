@@ -26,7 +26,6 @@
 #include "instructions_sub_mul_div.h"
 #include "ram_machine_simulator.h"
 #include <stdexcept>
-#include <iostream>
 
 /**
  * @brief Ejecuta la instrucción SUB.

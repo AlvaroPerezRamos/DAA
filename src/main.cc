@@ -41,7 +41,9 @@ int main(int argc, char* argv[]) {
     std::string program_filename   = argv[1];
     std::string input_tape_filename = argv[2];
     std::string output_tape_filename = argv[3];
-    RamMachineSimulator machine(100, input_tape_filename.size());
+    // Tamaño de la cinta de entrada
+    auto input_tape_size = GetInputTapeSize(input_tape_filename);
+    RamMachineSimulator machine(100, input_tape_size);
     LoadProgramFromFile(program_filename, machine);
     machine.LoadInputTapeFromFile(input_tape_filename);
     machine.ExecuteProgram();

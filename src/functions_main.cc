@@ -151,6 +151,8 @@ std::unique_ptr<IInstruction> CreateInstructionFromOperation(
       return std::make_unique<InstructionRead>(std::move(mode));
     if (instruction == "WRITE")
       return std::make_unique<InstructionWrite>(std::move(mode));
+    if (instruction == "EXP")
+      return std::make_unique<InstructionExp>(std::move(mode));
   }
 
   if (instruction == "JUMP") return std::make_unique<InstructionJump>(operand);

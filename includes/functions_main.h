@@ -19,6 +19,7 @@
 #include "instructions_load_store_add.h"
 #include "instructions_read_write.h"
 #include "instructions_sub_mul_div.h"
+#include "instructions_exponentiation.h"
 
 struct ParsedLine;
 

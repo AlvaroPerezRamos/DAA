@@ -131,7 +131,7 @@ std::unique_ptr<IMemoryAddressingMode> CreateMemoryAddressingMode(
 std::unique_ptr<IInstruction> CreateInstructionFromOperation(
     const std::string &instruction, const std::string &operand) {
   static const std::unordered_set<std::string> memoryInstructions = {
-      "LOAD", "STORE", "ADD", "SUB", "MUL", "DIV", "READ", "WRITE"};
+      "LOAD", "STORE", "ADD", "SUB", "MUL", "DIV", "READ", "WRITE", "EXP"};
 
   if (memoryInstructions.count(instruction)) {
     auto mode = CreateMemoryAddressingMode(operand);

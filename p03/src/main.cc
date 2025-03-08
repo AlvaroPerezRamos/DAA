@@ -1,17 +1,61 @@
+#include <algorithm>
 #include <iostream>
 #include <vector>
-#include <algorithm>
 
 // Plantilla base para problemas
 template <typename Problema, typename Solucion>
 class Framework {
  public:
+  /**
+   * @brief If the problem is small enough to be solved directly
+   * @param p Problem to be solved
+   * @return True if the problem is small enough, false otherwise
+   */
   virtual bool Small(const Problema& p) const = 0;
-  virtual Solucion SolveSmall(const Problema& p) const = 0;
-  virtual std::vector<Problema> Divide(const Problema& p, int tamanio) const = 0;
-  virtual Solucion Combine(const Solucion& s1, const Solucion& s2) const = 0;
 
-  Solucion Solve(const Problema& p, int tamanio) {
+  /**
+   * @brief Solve the problem directly
+   * @param p Problem to be solved
+   * @return Solution to the problem
+   */
+  virtual Solucion SolveSmall(const Problema& p) const = 0;
+
+  /**
+   * @brief Divide the problem into subproblems
+   * @param p Problem to be divided
+   * @param tamanio Size of the problem
+   * @return Vector with the subproblems
+   */
+  virtual std::vector<Problema> Divide(const Problema& p,
+                                       int tamanio) const = 0;
+
+  // Combine method with variadic template to accept any number of arguments
+  template <typename... Args>
+  /**
+   * @brief Combine the solutions of the subproblems
+   * @param args Solutions of the subproblems
+   * @return Combined solution
+   */
+  Solucion Combine(const Args&... args) const {
+    return CombineImpl(args...);
+  }
+
+  /**
+   * @brief Combine the solutions of the subproblems
+   * @param s1 Solution of the first subproblem
+   * @param s2 Solution of the second subproblem
+   * @return Combined solution
+   */
+  virtual Solucion CombineImpl(const Solucion& s1,
+                               const Solucion& s2) const = 0;
+
+  /**
+   * @brief Solve the problem
+   * @param p Problem to be solved
+   * @param tamanio Size of the problem
+   * @return Solution to the problem
+   */
+  virtual Solucion Solve(const Problema& p, int tamanio) {
     if (Small(p)) {
       return SolveSmall(p);
     } else {
@@ -24,45 +68,88 @@ class Framework {
 };
 
 // Implementación para Merge Sort
-class MergeSort : public Framework<std::vector<int>, std::vector<int>> {
+template <typename T>
+class MergeSort : public Framework<std::vector<T>, std::vector<T>> {
  public:
-  bool Small(const std::vector<int>& p) const override { return p.size() <= 1; }
+  /**
+   * @brief Check if the problem is small enough to be solved directly
+   * @param p Problem to be solved
+   * @return True if the problem is small enough, false otherwise
+   */
+  bool Small(const std::vector<T>& p) const override { return p.size() <= 1; }
 
-  std::vector<int> SolveSmall(const std::vector<int>& p) const override {
+  /**
+   * @brief Solve the problem directly
+   * @param p Problem to be solved
+   * @return Solution to the problem
+   */
+  std::vector<T> SolveSmall(const std::vector<T>& p) const override {
     return p;
   }
 
-  std::vector<std::vector<int>> Divide(const std::vector<int>& p, int tamanio) const override {
+  /**
+   * @brief Divide the problem into subproblems
+   * @param p Problem to be divided
+   * @param tamanio Size of the problem
+   * @return Vector with the subproblems
+   */
+  std::vector<std::vector<T>> Divide(const std::vector<T>& p,
+                                     int tamanio) const override {
     int mid = p.size() / 2;
-    std::vector<int> left(p.begin(), p.begin() + mid);
-    std::vector<int> right(p.begin() + mid, p.end());
+    std::vector<T> left(p.begin(), p.begin() + mid);
+    std::vector<T> right(p.begin() + mid, p.end());
     return {left, right};
   }
 
-  std::vector<int> Combine(const std::vector<int>& s1, const std::vector<int>& s2) const override {
-    std::vector<int> result;
-    std::merge(s1.begin(), s1.end(), s2.begin(), s2.end(), std::back_inserter(result));
+  /**
+   * @brief Combine the solutions of the subproblems
+   * @param s1 Solution of the first subproblem
+   * @param s2 Solution of the second subproblem
+   * @return Combined solution
+   */
+  std::vector<T> CombineImpl(const std::vector<T>& s1,
+                             const std::vector<T>& s2) const override {
+    std::vector<T> result;
+    std::merge(s1.begin(), s1.end(), s2.begin(), s2.end(),
+               std::back_inserter(result));
     return result;
   }
 };
 
-// Implementación para Quick Sort
-class QuickSort : public Framework<std::vector<int>, std::vector<int>> {
+template <typename T>
+class QuickSort : public Framework<std::vector<T>, std::vector<T>> {
  public:
-  bool Small(const std::vector<int>& p) const override { return p.size() <= 1; }
+  /**
+   * @brief Check if the problem is small enough to be solved directly
+   * @param p Problem to be solved
+   * @return True if the problem is small enough, false otherwise
+   */
+  bool Small(const std::vector<T>& p) const override { return p.size() <= 1; }
 
-  std::vector<int> SolveSmall(const std::vector<int>& p) const override {
+  /**
+   * @brief Solve the problem directly
+   * @param p Problem to be solved
+   * @return Solution to the problem
+   */
+  std::vector<T> SolveSmall(const std::vector<T>& p) const override {
     return p;
   }
 
-  std::vector<std::vector<int>> Divide(const std::vector<int>& p, int tamanio) const override {
-    if (p.empty()) return {{}, {}};  // Caso borde
+  /**
+   * @brief Divide the problem into subproblems
+   * @param p Problem to be divided
+   * @param tamanio Size of the problem
+   * @return Vector with the subproblems
+   */
+  std::vector<std::vector<T>> Divide(const std::vector<T>& p,
+                                     int tamanio) const override {
+    if (p.empty()) return {{}, {}};
 
     int pivot = p[p.size() / 2];
-    std::vector<int> left, right;
+    std::vector<T> left, right;
 
     for (size_t i = 0; i < p.size(); i++) {
-      if (i != p.size() / 2) {  // Excluir el pivote original
+      if (i != p.size() / 2) {
         if (p[i] < pivot)
           left.push_back(p[i]);
         else
@@ -70,91 +157,71 @@ class QuickSort : public Framework<std::vector<int>, std::vector<int>> {
       }
     }
 
-    return {left, right};
+    return {left, right, {pivot}};
   }
 
-  std::vector<int> Combine(const std::vector<int>& s1, const std::vector<int>& s2) const override {
-    std::vector<int> result = s1;
-    result.push_back(s2[0]);  // Insertar el pivote
-    result.insert(result.end(), s2.begin() + 1, s2.end());
+  /**
+   * @brief Combine the solutions of the subproblems
+   * @param s1 Solution of the first subproblem
+   * @param s2 Solution of the second subproblem
+   * @return Combined solution
+   */
+  std::vector<T> CombineImpl(const std::vector<T>& s1,
+                             const std::vector<T>& s2) const override {
+    // This method is not used in QuickSort
+    return {};
+  }
+
+  /**
+   * @brief Combine the solutions of the subproblems
+   * @param s1 solution of the first subproblem
+   * @param s2 solution of the second subproblem
+   * @param pivot pivot element
+   * @return Combined solution
+   */
+  std::vector<T> Combine(const std::vector<T>& s1, const std::vector<T>& s2,
+                         const std::vector<T>& pivot) const {
+    std::vector<T> result = s1;
+    result.insert(result.end(), pivot.begin(), pivot.end());
+    result.insert(result.end(), s2.begin(), s2.end());
     return result;
   }
-};
 
-// // Implementación para Torres de Hanoi
-// class Hanoi : public Framework<int, void> {
-//  public:
-//   bool Small(const int& p) const override { return p == 1; }
-
-//   void SolveSmall(const int& p) const override {
-//     std::cout << "Mover disco de la torre 1 a la torre 3" << std::endl;
-//   }
-
-//   std::vector<int> Divide(const int& p, int tamanio) const override {
-//     return {p - 1, p - 1};
-//   }
-
-//   void Solve(const int& p, int tamanio) {
-//     if (Small(p)) {
-//       SolveSmall(p);
-//     } else {
-//       std::vector<int> subproblemas = Divide(p, tamanio);
-//       Solve(subproblemas[0], tamanio / 2);
-//       std::cout << "Mover disco de la torre 1 a la torre 3" << std::endl;
-//       Solve(subproblemas[1], tamanio / 2);
-//     }
-//   }
-// };
-
-// Implementación genérica para búsqueda binaria
-class BinarySearch : public Framework<std::pair<std::vector<int>, int>, bool> {
- public:
-  bool Small(const std::pair<std::vector<int>, int>& p) const override {
-    return p.first.size() == 1;
-  }
-
-  bool SolveSmall(const std::pair<std::vector<int>, int>& p) const override {
-    return p.first[0] == p.second;
-  }
-
-  std::vector<std::pair<std::vector<int>, int>> Divide(
-      const std::pair<std::vector<int>, int>& p, int tamanio) const override {
-    int mid = p.first.size() / 2;
-    std::vector<int> left(p.first.begin(), p.first.begin() + mid);
-    std::vector<int> right(p.first.begin() + mid, p.first.end());
-
-    return {{left, p.second}, {right, p.second}};
-  }
-
-  bool Combine(const bool& s1, const bool& s2) const override {
-    return s1 || s2;
+  /**
+   * @brief Solve the problem
+   * @param p Problem to be solved
+   * @param tamanio Size of the problem
+   * @return Solution to the problem
+   */
+  std::vector<T> Solve(const std::vector<T>& p, int tamanio) {
+    if (Small(p)) {
+      return SolveSmall(p);
+    } else {
+      std::vector<std::vector<T>> subproblemas = Divide(p, tamanio);
+      std::vector<T> s1 = Solve(subproblemas[0], tamanio / 2);
+      std::vector<T> s2 = Solve(subproblemas[1], tamanio / 2);
+      return Combine(s1, s2, subproblemas[2]);
+    }
   }
 };
 
 int main() {
-  std::vector<int> arr = {3, 6, 8, 10, 1, 2, 1};
-
-  std::cout << "Merge Sort: ";
-  MergeSort mergeSort;
-  std::vector<int> sortedArr = mergeSort.Solve(arr, arr.size());
-  for (int x : sortedArr) std::cout << x << " ";
+  MergeSort<int> merge_sort;
+  std::vector<int> v = {1, 3, 5, 2, 23, 33 , 6, 4, 7, 8, 10};
+  std::vector<int> sorted = merge_sort.Solve(v, v.size());
+  std::cout << "Sorted by Merge Sort: ";
+  for (int i : sorted) {
+    std::cout << i << " ";
+  }
   std::cout << std::endl;
 
-  std::cout << "Quick Sort: ";
-  QuickSort quickSort;
-  sortedArr = quickSort.Solve(arr, arr.size());
-  for (int x : sortedArr) std::cout << x << " ";
+  QuickSort<int> quick_sort;
+  std::vector<int> v2 = {1, 3, 5, 2, 23, 33, 6, 4, 7, 8, 10};
+  std::vector<int> sorted2 = quick_sort.Solve(v2, v2.size());
+  std::cout << "Sorted by Quick Sort: ";
+  for (int i : sorted2) {
+    std::cout << i << " ";
+  }
   std::cout << std::endl;
-
-  // std::cout << "Torres de Hanoi (3 discos): " << std::endl;
-  // Hanoi hanoi;
-  // hanoi.Solve(3, 3);
-
-  std::cout << "Búsqueda binaria (buscar 8 en {1, 2, 3, 6, 8, 10}): ";
-  BinarySearch binarySearch;
-  std::vector<int> sortedVector = {1, 2, 3, 6, 8, 10};
-  bool found = binarySearch.Solve({sortedVector, 8}, sortedVector.size());
-  std::cout << (found ? "Encontrado" : "No encontrado") << std::endl;
-
   return 0;
 }

@@ -1,3 +1,23 @@
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Asignatura: Diseño y Análisis de Algoritmos
+ * Curso: 3º
+ * Práctica 3: Divide y vencerás
+ *
+ * @authors
+ *   Gerard Antony Caramazza Vilá <alu0101229775@ull.edu.es>
+ *   Álvaro Pérez Ramos <alu0101574042@ull.edu.es>
+ *
+ * @date 04/02/2025
+ *
+ * @file algoritmos.h
+ * @brief Clase abstracta que implementa el patrón de diseño Divide y Vencerás.
+ *
+ * @copyright © Copyright 2025. Todos los derechos reservados.
+ */
+
 #ifndef ALGORITHM_H
 #define ALGORITHM_H
 
@@ -6,6 +26,10 @@
 #include "binarySearch.h"
 #include "hanoiTowers.h"
 
+/**
+ * @brief Class that implements the Algorithm pattern.
+ * @tparam T Type of the elements in the vector.
+ */
 template <typename T>
 class Algorithm {
  public:
@@ -13,6 +37,10 @@ class Algorithm {
   virtual std::vector<T> Execute(const std::vector<T>& data) = 0;
 };
 
+/**
+ * @brief Class that implements the Binary Search algorithm.
+ * @tparam T Type of the elements in the vector.
+ */
 template <typename T>
 class BinarySearchAlgorithm : public Algorithm<T> {
  private:
@@ -31,6 +59,10 @@ class BinarySearchAlgorithm : public Algorithm<T> {
   }
 };
 
+/**
+ * @brief Class that implements the Hanoi Towers algorithm.
+ * @tparam T Type of the elements in the vector.
+ */
 template <typename T>
 class HanoiTowersAlgorithm : public Algorithm<T> {
  private:

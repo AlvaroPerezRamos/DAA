@@ -1,3 +1,23 @@
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Asignatura: Diseño y Análisis de Algoritmos
+ * Curso: 3º
+ * Práctica 3: Divide y vencerás
+ *
+ * @authors
+ *   Gerard Antony Caramazza Vilá <alu0101229775@ull.edu.es>
+ *   Álvaro Pérez Ramos <alu0101574042@ull.edu.es>
+ *
+ * @date 04/03/2025
+ *
+ * @file mergeSort.h
+ * @brief Clase que implementa el algoritmo Merge Sort.
+ *
+ * @copyright © Copyright 2025. Todos los derechos reservados.
+ */
+
 #ifndef MERGESORT_H
 #define MERGESORT_H
 
@@ -6,6 +26,10 @@
 
 #include "framework.h"
 
+/**
+ * @brief Class that implements the Merge Sort algorithm.
+ * @tparam T Type of the elements in the vector.
+ */
 template <typename T>
 class MergeSort : public Framework<std::vector<T>, std::vector<T>> {
  public:

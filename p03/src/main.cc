@@ -16,6 +16,11 @@ int main() {
   }
   std::cout << std::endl;
 
+  std::cout << "Max Recursion Level: " << mergeSorter.GetMaxRecursionLevel()
+            << std::endl;
+  std::cout << "Total Recursive Calls: " << mergeSorter.GetTotalRecursiveCalls()
+            << std::endl;
+
   // Use QuickSort
   QuickSortSorter<int> quickSorter;
   std::vector<int> sortedByQuick = quickSorter.Sort(data);
@@ -25,6 +30,10 @@ int main() {
   }
   std::cout << std::endl;
 
+  std::cout << "Max Recursion Level: " << quickSorter.GetMaxRecursionLevel()
+            << std::endl;
+  std::cout << "Total Recursive Calls: " << quickSorter.GetTotalRecursiveCalls()
+            << std::endl;
   // Search for an element using BinarySearch
   int target = 7;
   BinarySearchAlgorithm<int> binarySearcher(target);

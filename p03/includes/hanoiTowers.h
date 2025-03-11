@@ -1,3 +1,23 @@
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Asignatura: Diseño y Análisis de Algoritmos
+ * Curso: 3º
+ * Práctica 3: Divide y vencerás
+ *
+ * @authors
+ *   Gerard Antony Caramazza Vilá <alu0101229775@ull.edu.es>
+ *   Álvaro Pérez Ramos <alu0101574042@ull.edu.es>
+ *
+ * @date 04/03/2025
+ *
+ * @file hanoiTowers.h
+ * @brief Clase que implementa el algoritmo de las Torres de Hanói.
+ *
+ * @copyright © Copyright 2025. Todos los derechos reservados.
+ */
+
 #ifndef HANOITOWERS_H
 #define HANOITOWERS_H
 
@@ -6,6 +26,9 @@
 
 #include "framework.h"
 
+/**
+ * @brief Clase que implementa el algoritmo de las Torres de Hanói.
+ */
 class HanoiTowers : public Framework<int, std::vector<std::string>> {
  public:
   HanoiTowers(char origen, char destino, char auxiliar, int numDiscos);
@@ -16,12 +39,17 @@ class HanoiTowers : public Framework<int, std::vector<std::string>> {
   std::vector<std::string> Combine(
       const std::vector<std::string>& s1,
       const std::vector<std::string>& s2) const override;
-  std::vector<std::string> Solve(const int& n, int tamanio) override;
+  std::vector<std::string> Solve(const int& n, int tamanio, int current_level = 0) override;
   std::string Recurrence() const override;
-
+  
+  int GetMaxRecursionLevel() const { return max_recursion_level_; }
+  int GetTotalRecursiveCalls() const { return total_recursive_calls_; }
  private:
   char origen_, destino_, auxiliar_;
   int numDiscos_;
+
+  int max_recursion_level_ = 0;
+  int total_recursive_calls_ = 0;
 
   std::string MoveDisk(char from, char to) const;
 };
@@ -34,7 +62,9 @@ HanoiTowers::HanoiTowers(char origen, char destino, char auxiliar,
     : origen_(origen),
       destino_(destino),
       auxiliar_(auxiliar),
-      numDiscos_(numDiscos) {}
+      numDiscos_(numDiscos), 
+      max_recursion_level_(0), 
+      total_recursive_calls_(0) {}
 
 // Caso base: cuando solo hay un disco
 bool HanoiTowers::Small(const int& n) const { return n == 1; }
@@ -46,7 +76,9 @@ std::vector<std::string> HanoiTowers::SolveSmall(const int& n) const {
 }
 
 // Algoritmo de Torres de Hanói
-std::vector<std::string> HanoiTowers::Solve(const int& n, int tamanio) {
+std::vector<std::string> HanoiTowers::Solve(const int& n, int tamanio, int current_level) {
+  total_recursive_calls_++;
+  (void)current_level;  // Evitar advertencias de "unused parameter"
   (void)tamanio;  // Evitar advertencias de "unused parameter"
   std::vector<std::string> movimientos;
 

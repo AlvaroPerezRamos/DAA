@@ -41,11 +41,13 @@ bool HanoiTowers::Small(const int& n) const { return n == 1; }
 
 // Resolver el caso base (un solo disco)
 std::vector<std::string> HanoiTowers::SolveSmall(const int& n) const {
+  (void)n;  // Evitar advertencias de "unused parameter"
   return {MoveDisk(origen_, destino_)};
 }
 
 // Algoritmo de Torres de Hanói
 std::vector<std::string> HanoiTowers::Solve(const int& n, int tamanio) {
+  (void)tamanio;  // Evitar advertencias de "unused parameter"
   std::vector<std::string> movimientos;
 
   if (Small(n)) {
@@ -72,6 +74,7 @@ std::vector<std::string> HanoiTowers::Solve(const int& n, int tamanio) {
 
 // Implementación de Divide: solo divide si n > 1
 std::vector<int> HanoiTowers::Divide(const int& p, int tamanio) const {
+  (void)tamanio;  // Evitar advertencias de "unused parameter"
   if (p > 1) {
     return {p - 1};  // Reduce el problema en uno
   }

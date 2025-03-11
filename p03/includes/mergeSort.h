@@ -17,6 +17,7 @@ class MergeSort : public Framework<std::vector<T>, std::vector<T>> {
 
   std::vector<std::vector<T>> Divide(const std::vector<T>& p,
                                      int tamanio) const override {
+    (void)tamanio;  // Evitar advertencias de "unused parameter"
     int mid = p.size() / 2;
     std::vector<T> left(p.begin(), p.begin() + mid);
     std::vector<T> right(p.begin() + mid, p.end());

@@ -16,6 +16,7 @@ class QuickSort : public Framework<std::vector<T>, std::vector<T>> {
 
   std::vector<std::vector<T>> Divide(const std::vector<T>& p,
                                      int tamanio) const override {
+    (void)tamanio;  // Evitar advertencias de "unused parameter"
     if (p.empty()) return {{}, {}};
 
     int pivot = p[p.size() / 2];
@@ -41,6 +42,7 @@ class QuickSort : public Framework<std::vector<T>, std::vector<T>> {
   }
 
   std::vector<T> Solve(const std::vector<T>& p, int tamanio) override {
+    (void)tamanio;  // Evitar advertencias de "unused parameter"
     if (Small(p)) {
       return SolveSmall(p);
     } else {

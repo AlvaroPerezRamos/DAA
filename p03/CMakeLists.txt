@@ -13,7 +13,7 @@ set(SRC_DIR src)
 set(INCLUDE_DIR includes)
 
 # Buscar todos los archivos .cc en el directorio src
-file(GLOB SOURCES "${SRC_DIR}/*.cc")
+file(GLOB SOURCES "${SRC_DIR}/main.cc")
 
 # Definir el ejecutable
 add_executable(DivideAndCroquer ${SOURCES})

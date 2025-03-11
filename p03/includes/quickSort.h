@@ -51,6 +51,10 @@ class QuickSort : public Framework<std::vector<T>, std::vector<T>> {
       return Combine(s1, s2);
     }
   }
+
+  std::string Recurrence() const override {
+    return "T(n) <= T(n/2) + T(n/2) + O(n)";
+  }
 };
 
 #endif  // QUICKSORT_H

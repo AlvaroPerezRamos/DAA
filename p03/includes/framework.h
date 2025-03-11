@@ -1,6 +1,8 @@
 #ifndef FRAMEWORK_H
 #define FRAMEWORK_H
 
+#include <chrono>
+#include <string>
 #include <vector>
 
 template <typename Problema, typename Solucion>
@@ -55,6 +57,12 @@ class Framework {
       return Combine(s1, s2);
     }
   }
+
+  /**
+   * @brief Get the recurrence relation of the algorithm.
+   * @return Recurrence relation as a string.
+   */
+  virtual std::string Recurrence() const = 0;
 };
 
 #endif  // FRAMEWORK_H

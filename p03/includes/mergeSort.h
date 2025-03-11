@@ -18,7 +18,9 @@ class MergeSort : public Framework<std::vector<T>, std::vector<T>> {
   std::vector<std::vector<T>> Divide(const std::vector<T>& p,
                                      int tamanio) const override {
     int mid = p.size() / 2;
-    return {{p.begin(), p.begin() + mid}, {p.begin() + mid, p.end()}};
+    std::vector<T> left(p.begin(), p.begin() + mid);
+    std::vector<T> right(p.begin() + mid, p.end());
+    return {left, right};
   }
 
   std::vector<T> Combine(const std::vector<T>& s1,
@@ -28,6 +30,8 @@ class MergeSort : public Framework<std::vector<T>, std::vector<T>> {
                std::back_inserter(result));
     return result;
   }
+
+  std::string Recurrence() const override { return "T(n) <= 2T(n/2) + O(n)"; }
 };
 
 #endif  // MERGESORT_H

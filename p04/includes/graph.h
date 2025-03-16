@@ -26,7 +26,6 @@
 #include <unordered_map>
 
 /**
- * @file Graph.hpp
  * @brief Representa el grafo completo del problema TSP.
  *
  * La clase Graph almacena la matriz de distancias entre ciudades, la lista de nombres

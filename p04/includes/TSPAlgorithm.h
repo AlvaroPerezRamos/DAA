@@ -26,7 +26,6 @@
 #include <chrono>
 
 /**
-* @file TSPAlgorithm.hpp
 * @brief Interfaz abstracta para la resolución del TSP.
 *
 * La clase TSPAlgorithm establece la función Solve que deben implementar

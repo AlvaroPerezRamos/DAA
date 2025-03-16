@@ -18,7 +18,7 @@
  * @copyright © Copyright 2025. Todos los derechos reservados.
  */
 
-#include "GreedyTSP.h"
+#include "greedyTSP.h"
 #include <chrono>
 #include <vector>
 #include <limits>

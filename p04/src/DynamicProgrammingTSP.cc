@@ -18,7 +18,7 @@
  * @copyright © Copyright 2025. Todos los derechos reservados.
  */
 
-#include "DynamicProgrammingTSP.h"
+#include "dynamicProgrammingTSP.h"
 #include <chrono>
 #include <unordered_map>
 #include <tuple>

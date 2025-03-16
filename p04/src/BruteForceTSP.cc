@@ -18,7 +18,7 @@
  * @copyright © Copyright 2025. Todos los derechos reservados.
  */
 
-#include "BruteForceTSP.h"
+#include "bruteForceTSP.h"
 #include <algorithm>
 #include <chrono>
 

@@ -18,7 +18,7 @@
  * @copyright © Copyright 2025. Todos los derechos reservados.
  */
 
-#include "InstanceGenerator.h"
+#include "instanceGenerator.h"
 #include <fstream>
 #include <random>
 #include <string>

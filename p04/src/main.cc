@@ -18,20 +18,22 @@
  * @copyright © Copyright 2025. Todos los derechos reservados.
  */
 
+#include "bruteForceTSP.h"
+#include "dynamicProgrammingTSP.h"
 #include "graph.h"
-#include "BruteForceTSP.h"
-#include "GreedyTSP.h"
-#include "DynamicProgrammingTSP.h"
-#include "InstanceGenerator.h"
-#include <iostream>
-#include <vector>
-#include <string>
+#include "greedyTSP.h"
+#include "instanceGenerator.h"
 #include <chrono>
+#include <iomanip>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
 
 int main(int argc, char *argv[]) {
   // Verificar que se proporcionen los argumentos mínimos.
   if (argc < 2) {
-    std::cerr << "Uso: " << argv[0] << " [ -g <num_cities> <output_file> | <ruta_fichero_instancia> ]" << std::endl;
+    std::cerr << "Uso: " << argv[0] << " [ -g <num_ciudades> <fichero_salida> | <ruta_fichero_instancia> ]" << std::endl;
     return 1;
   }
 
@@ -40,7 +42,7 @@ int main(int argc, char *argv[]) {
   // Modo de generación de instancia
   if (mode == "-g" || mode == "--generate") {
     if (argc < 4) {
-      std::cerr << "Uso: " << argv[0] << " -g <num_cities> <output_file>" << std::endl;
+      std::cerr << "Uso: " << argv[0] << " -g <num_ciudades> <fichero_salida>" << std::endl;
       return 1;
     }
     int num_cities = std::stoi(argv[2]);
@@ -77,25 +79,37 @@ int main(int argc, char *argv[]) {
   auto dp_result = dp_solver.Solve(tsp_graph, time_limit_ms);
 
   // Mostrar resultados en formato de tabla
-  std::cout << "Instancia: " << instance_file << std::endl;
-  std::cout << "Algoritmo\tRuta\t\tDistancia\tTiempo (ms)" << std::endl;
-  std::cout << "---------------------------------------------------------------" << std::endl;
+  std::cout << std::string(75, '-')
+            << std::endl
+            << std::setw(18) << std::left << "Algoritmo"
+            << std::setw(30) << std::left << "Ruta"
+            << std::setw(15) << std::left << "Distancia"
+            << std::setw(15) << std::left << "Tiempo (ms)"
+            << std::endl
+            << std::string(75, '-')
+            << std::endl;
   
-  auto print_result = [&](const std::string &algo_name, const std::pair<std::vector<int>, long long> &result) {
-    std::cout << algo_name << "\t";
+  auto print_result = [&](const std::string &algorithm_name, const std::pair<std::vector<int>, long long> &result) {
+    std::ostringstream route_stream;
     for (int city : result.first) {
-      std::cout << tsp_graph.GetCityName(city) << " ";
+      route_stream << tsp_graph.GetCityName(city) << " ";
     }
+    std::string route_str = route_stream.str();
     double distance = 0.0;
     if (!result.first.empty()) {
       distance = brute_force_solver.CalculateRouteDistance(tsp_graph, result.first);
     }
-    std::cout << "\t" << distance << "\t" << result.second << std::endl;
+    
+    std::cout << std::setw(18) << std::left << algorithm_name
+              << std::setw(30) << std::left << route_str
+              << std::setw(15) << std::left << distance
+              << std::setw(15) << std::left << result.second
+              << std::endl;
   };
 
-  print_result("BruteForce", brute_force_result);
-  print_result("Greedy", greedy_result);
-  print_result("DynamicProg", dp_result);
+  print_result("Fuerza Bruta", brute_force_result);
+  print_result("Voraz", greedy_result);
+  print_result("Prog. Dinamica", dp_result);
 
   return 0;
 }

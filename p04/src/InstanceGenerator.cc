@@ -45,7 +45,7 @@ bool InstanceGenerator::GenerateInstance(int num_cities, const std::string &outp
   // Genera distancias aleatorias entre 5 y 100.
   std::random_device rd;
   std::mt19937 gen(rd());
-  std::uniform_real_distribution<> dis(5.0, 100.0);
+  std::uniform_real_distribution<> dis(5, 100);
   
   // Escribe la distancia para cada par (únicamente una vez por par)
   for (int i = 0; i < num_cities; ++i) {

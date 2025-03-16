@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.10)
 
 # Nombre del proyecto
-project(ram_simulator)
+project(tsp_algorithms)
 
 # Configuración del compilador
 set(CMAKE_CXX_STANDARD 17)
@@ -16,10 +16,10 @@ set(INCLUDE_DIR includes)
 file(GLOB SOURCES "${SRC_DIR}/*.cc")
 
 # Definir el ejecutable
-add_executable(ram_simulator ${SOURCES})
+add_executable(tsp_algorithms ${SOURCES})
 
 # Incluir el directorio de headers
-target_include_directories(ram_simulator PRIVATE ${INCLUDE_DIR})
+target_include_directories(tsp_algorithms PRIVATE ${INCLUDE_DIR})
 
 # Carpeta de salida para el binario
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)

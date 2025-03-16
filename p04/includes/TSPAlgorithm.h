@@ -47,7 +47,6 @@ public:
   */
   virtual std::pair<std::vector<int>, long long> Solve(const Graph &graph, long long time_limit_ms) = 0;
 
-protected:
   /**
   * @brief Calcula la distancia total de una ruta en el grafo.
   *

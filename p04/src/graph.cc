@@ -12,7 +12,7 @@
  *
  * @date 18/03/2025
  *
- * @file Graph.cpp
+ * @file graph.cc
  * @brief Implementación de la clase Graph para el problema TSP.
  *
  * @copyright © Copyright 2025. Todos los derechos reservados.

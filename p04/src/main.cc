@@ -29,12 +29,33 @@
 #include <chrono>
 
 int main(int argc, char *argv[]) {
+  // Verificar que se proporcionen los argumentos mínimos.
   if (argc < 2) {
-    std::cerr << "Uso: " << argv[0] << " <ruta_fichero_instancia_o_directorio>" << std::endl;
+    std::cerr << "Uso: " << argv[0] << " [ -g <num_cities> <output_file> | <ruta_fichero_instancia> ]" << std::endl;
     return 1;
   }
 
-  // Para simplificar, se asume que el argumento es un único fichero de instancia.
+  std::string mode = argv[1];
+
+  // Modo de generación de instancia
+  if (mode == "-g" || mode == "--generate") {
+    if (argc < 4) {
+      std::cerr << "Uso: " << argv[0] << " -g <num_cities> <output_file>" << std::endl;
+      return 1;
+    }
+    int num_cities = std::stoi(argv[2]);
+    std::string output_file = argv[3];
+    InstanceGenerator instance_generator;
+    if (instance_generator.GenerateInstance(num_cities, output_file)) {
+      std::cout << "Instancia generada correctamente en: " << output_file << std::endl;
+    } else {
+      std::cerr << "Error al generar la instancia." << std::endl;
+      return 1;
+    }
+    return 0;
+  }
+
+  // Modo resolución TSP: se asume que el primer argumento es la ruta del fichero de instancia.
   std::string instance_file = argv[1];
   Graph tsp_graph;
   if (!tsp_graph.LoadFromFile(instance_file)) {

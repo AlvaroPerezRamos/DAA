@@ -18,11 +18,11 @@
  * @copyright © Copyright 2025. Todos los derechos reservados.
  */
 
-#include "bruteForceTSP.h"
-#include "dynamicProgrammingTSP.h"
+#include "BruteForceTSP.h"
+#include "DynamicProgrammingTSP.h"
 #include "graph.h"
-#include "greedyTSP.h"
-#include "instanceGenerator.h"
+#include "GreedyTSP.h"
+#include "InstanceGenerator.h"
 #include <chrono>
 #include <iomanip>
 #include <iostream>

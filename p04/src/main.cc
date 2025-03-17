@@ -66,7 +66,8 @@ int main(int argc, char *argv[]) {
   }
 
   // Tiempo límite de ejecución: 300000 ms = 5 minutos.
-  const long long time_limit_ms = 300000;
+  const int minutes = 5;
+  const long long time_limit_ms = 60000 * minutes;  // 60000 * 5 = 300000
 
   // Instanciar los algoritmos
   BruteForceTSP brute_force_solver;

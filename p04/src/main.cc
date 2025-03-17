@@ -97,7 +97,7 @@ int main(int argc, char *argv[]) {
     std::string route_str = route_stream.str();
     double distance = 0.0;
     if (!result.first.empty()) {
-      distance = brute_force_solver.CalculateRouteDistance(tsp_graph, result.first);
+      distance = brute_force_solver.CalculateRouteDistance(tsp_graph, result.first);  // Usamos este algoritmo idistintamente ya que todos los algoritmos heredan el mismo método
     }
     
     std::cout << std::setw(18) << std::left << algorithm_name

@@ -51,6 +51,11 @@ std::pair<std::vector<int>, long long> GreedyTSP::Solve(const Graph &graph, long
     visited[next_city] = true;
     current_city = next_city;
   }
+
+  // Se agrega el retorno a la ciudad de origen para cerrar el ciclo
+  if (!route.empty()) {
+    route.push_back(0);
+  }
   
   auto end_time = std::chrono::steady_clock::now();
   auto duration_ms = std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_time).count();

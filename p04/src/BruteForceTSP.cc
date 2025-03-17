@@ -34,8 +34,14 @@ std::pair<std::vector<int>, long long> BruteForceTSP::Solve(const Graph &graph, 
 
   Permute(graph, current_route, best_route, best_distance, start_time, time_limit_ms);
 
+  // Se agrega la ciudad de origen al final para cerrar el ciclo
+  if (!best_route.empty()) {
+    best_route.push_back(best_route[0]);
+  }
+
   auto end_time = std::chrono::steady_clock::now();
   auto duration_ms = std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_time).count();
+
   return {best_route, duration_ms};
 }
 

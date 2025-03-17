@@ -35,6 +35,10 @@ std::pair<std::vector<int>, long long> GreedyTSP::Solve(const Graph &graph, long
   visited[current_city] = true;
   
   for (int count = 1; count < num_cities; ++count) {
+    auto current_time = std::chrono::steady_clock::now();
+    if (std::chrono::duration_cast<std::chrono::milliseconds>(current_time - start_time).count() > time_limit_ms) {
+      break;
+    }
     int next_city = -1;
     double min_distance = std::numeric_limits<double>::max();
     for (int city = 0; city < num_cities; ++city) {

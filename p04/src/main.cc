@@ -103,7 +103,7 @@ int main(int argc, char *argv[]) {
     std::cout << std::setw(18) << std::left << algorithm_name
               << std::setw(30) << std::left << route_str
               << std::setw(15) << std::left << distance
-              << std::setw(15) << std::left << result.second
+              << std::setw(15) << std::left << (result.second >= time_limit_ms ? "EXCESIVO" : std::to_string(result.second))
               << std::endl;
   };
 

@@ -88,6 +88,7 @@ static double tsp_dp(const Graph &graph, int current, int visited,
       if (cost < min_cost) {
         min_cost = cost;
         best_next = city;
+        parent[key] = best_next;  // Mejor ruta obtenida hasta ese momento
       }
     }
   }

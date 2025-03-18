@@ -95,6 +95,7 @@ void printIndividualTable(const Graph &tsp_graph,
   print_result("Voraz", greedy_result);
 
   std::cout << std::string(75, '-') << std::endl;
+  std::cout << "⚠ [ADVERTENCIA]: Límite de tiempo de ejecución de cada algoritmo establecido como EXCESIVO en >" + std::to_string(minutes) + "min (" + std::to_string(time_limit)  + time_unit_abbreviation + ")" << std::endl << std::endl;
 }
 
 int main(int argc, char *argv[]) {
@@ -245,6 +246,7 @@ int main(int argc, char *argv[]) {
                 << std::endl;
     }
     std::cout << std::string(158, '-') << std::endl;
+    std::cout << "⚠ [ADVERTENCIA]: Límite de tiempo de ejecución de cada algoritmo establecido como EXCESIVO en >" + std::to_string(minutes) + "min (" + std::to_string(time_limit)  + time_unit_abbreviation + ")" << std::endl << std::endl;
     return 0;
   }
   

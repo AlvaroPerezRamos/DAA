@@ -146,7 +146,10 @@ int main(int argc, char *argv[]) {
     if (num_instances == 1) {
       // Si no se indicó fichero de salida, usar el formato por defecto: "{num_cities}_nodos.txt"
       if (output_file.empty()) {
-        output_file = "../tests/" + std::to_string(num_cities) + "_nodos.txt";
+        // output_file = "../tests/" + std::to_string(num_cities) + "_nodos.txt";
+        std::ostringstream fileNameStream;
+        fileNameStream << std::setw(2) << std::setfill('0') << std::to_string(num_cities) << "_nodos.txt";
+        output_file = "../tests/" + fileNameStream.str();
       }
       if (instance_generator.GenerateInstance(num_cities, output_file)) {
         std::cout << "✔ Instancia generada correctamente en: " << output_file << std::endl;
@@ -157,12 +160,15 @@ int main(int argc, char *argv[]) {
     } else {
       // Generar múltiples instancias: se crea un fichero para cada instancia
       for (int i = 1; i <= num_instances; i++) {
-        std::string file_name = std::to_string(num_cities) + "_nodos_" + std::to_string(i) + ".txt";
-        if (!instance_generator.GenerateInstance(num_cities, file_name)) {
+        // std::string output_file = "../tests/" + std::to_string(num_cities) + "_nodos_" + std::to_string(i) + ".txt";
+        std::ostringstream fileNameStream;
+        fileNameStream << std::setw(2) << std::setfill('0') << std::to_string(num_cities) << "_nodos_" << i << ".txt";
+        output_file = "../tests/" + fileNameStream.str();
+        if (!instance_generator.GenerateInstance(num_cities, output_file)) {
           std::cerr << "✘ [ERROR] No se pudo generar la instancia " << i << std::endl;
           return 1;
         } else {
-          std::cout << "✔ Instancia " << i << " generada correctamente en: " << file_name << std::endl;
+          std::cout << "✔ Instancia " << i << " generada correctamente en: " << output_file << std::endl;
         }
       }
     }
@@ -231,11 +237,11 @@ int main(int argc, char *argv[]) {
     for (const auto &res : summary_results) {
       std::cout << std::setw(20) << std::left << res.instanceName
                 << std::setw(22) << std::left << res.bruteValue
-                << std::setw(28) << std::left << res.bruteTime
+                << std::setw(28) << std::left << (res.bruteTime >= time_limit ? std::string("EXCESIVO") : std::to_string(res.bruteTime))
                 << std::setw(24) << std::left << res.dpValue
-                << std::setw(31) << std::left << res.dpTime
+                << std::setw(31) << std::left << (res.dpTime >= time_limit ? std::string("EXCESIVO") : std::to_string(res.dpTime))
                 << std::setw(15) << std::left << res.greedyValue
-                << std::setw(20) << std::left << res.greedyTime
+                << std::setw(20) << std::left << (res.greedyTime >= time_limit ? std::string("EXCESIVO") : std::to_string(res.greedyTime))
                 << std::endl;
     }
     std::cout << std::string(158, '-') << std::endl;

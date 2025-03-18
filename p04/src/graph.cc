@@ -28,7 +28,7 @@ Graph::Graph() : num_cities_(0) {}
 bool Graph::LoadFromFile(const std::string &filename) {
   std::ifstream infile(filename);
   if (!infile.is_open()) {
-    std::cerr << "Error: No se pudo abrir el fichero " << filename << std::endl;
+    std::cerr << "✘ [ERROR] No se pudo abrir el fichero " << filename << std::endl;
     return false;
   }
 

@@ -28,7 +28,7 @@
 bool InstanceGenerator::GenerateInstance(int num_cities, const std::string &output_filename) {
   std::ofstream outfile(output_filename);
   if (!outfile.is_open()) {
-    std::cerr << "Error: No se pudo abrir el fichero " << output_filename << std::endl;
+    std::cerr << "✘ [ERROR] No se pudo abrir el fichero " << output_filename << std::endl;
     return false;
   }
   outfile << num_cities << std::endl;

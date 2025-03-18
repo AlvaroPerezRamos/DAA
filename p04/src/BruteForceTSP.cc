@@ -19,10 +19,11 @@
  */
 
 #include "BruteForceTSP.h"
+#include "TimeUnit.h"
 #include <algorithm>
 #include <chrono>
 
-std::pair<std::vector<int>, long long> BruteForceTSP::Solve(const Graph &graph, long long time_limit_ms) {
+std::pair<std::vector<int>, long long> BruteForceTSP::Solve(const Graph &graph, long long time_limit) {
   auto start_time = std::chrono::steady_clock::now();
   int num_cities = graph.GetNumCities();
   std::vector<int> current_route(num_cities);
@@ -32,7 +33,7 @@ std::pair<std::vector<int>, long long> BruteForceTSP::Solve(const Graph &graph, 
   std::vector<int> best_route = current_route;
   double best_distance = CalculateRouteDistance(graph, current_route);
 
-  Permute(graph, current_route, best_route, best_distance, start_time, time_limit_ms);
+  Permute(graph, current_route, best_route, best_distance, start_time, time_limit);
 
   // Se agrega la ciudad de origen al final para cerrar el ciclo
   if (!best_route.empty()) {
@@ -40,16 +41,16 @@ std::pair<std::vector<int>, long long> BruteForceTSP::Solve(const Graph &graph, 
   }
 
   auto end_time = std::chrono::steady_clock::now();
-  auto duration_ms = std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_time).count();
+  auto duration_ms = std::chrono::duration_cast<time_unit>(end_time - start_time).count();
 
   return {best_route, duration_ms};
 }
 
 void BruteForceTSP::Permute(const Graph &graph, std::vector<int> &current_route, std::vector<int> &best_route,
                             double &best_distance, const std::chrono::steady_clock::time_point &start_time,
-                            long long time_limit_ms) {
+                            long long time_limit) {
   auto current_time = std::chrono::steady_clock::now();
-  if (std::chrono::duration_cast<std::chrono::milliseconds>(current_time - start_time).count() > time_limit_ms) {
+  if (std::chrono::duration_cast<time_unit>(current_time - start_time).count() > time_limit) {
     return;
   }
   // Se fija la ciudad inicial (índice 0) y se permutan las restantes.
@@ -63,7 +64,7 @@ void BruteForceTSP::Permute(const Graph &graph, std::vector<int> &current_route,
   std::sort(current_route.begin() + 1, current_route.end());
   while (std::next_permutation(current_route.begin() + 1, current_route.end())) {
     current_time = std::chrono::steady_clock::now();
-    if (std::chrono::duration_cast<std::chrono::milliseconds>(current_time - start_time).count() > time_limit_ms) {
+    if (std::chrono::duration_cast<time_unit>(current_time - start_time).count() > time_limit) {
       break;
     }
     current_distance = CalculateRouteDistance(graph, current_route);

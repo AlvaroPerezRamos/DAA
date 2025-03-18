@@ -19,11 +19,12 @@
  */
 
 #include "GreedyTSP.h"
+#include "TimeUnit.h"
 #include <chrono>
 #include <vector>
 #include <limits>
 
-std::pair<std::vector<int>, long long> GreedyTSP::Solve(const Graph &graph, long long time_limit_ms) {
+std::pair<std::vector<int>, long long> GreedyTSP::Solve(const Graph &graph, long long time_limit) {
   auto start_time = std::chrono::steady_clock::now();
   int num_cities = graph.GetNumCities();
   std::vector<bool> visited(num_cities, false);
@@ -36,7 +37,7 @@ std::pair<std::vector<int>, long long> GreedyTSP::Solve(const Graph &graph, long
   
   for (int count = 1; count < num_cities; ++count) {
     auto current_time = std::chrono::steady_clock::now();
-    if (std::chrono::duration_cast<std::chrono::milliseconds>(current_time - start_time).count() > time_limit_ms) {
+    if (std::chrono::duration_cast<time_unit>(current_time - start_time).count() > time_limit) {
       break;
     }
     int next_city = -1;
@@ -62,7 +63,7 @@ std::pair<std::vector<int>, long long> GreedyTSP::Solve(const Graph &graph, long
   }
   
   auto end_time = std::chrono::steady_clock::now();
-  auto duration_ms = std::chrono::duration_cast<std::chrono::milliseconds>(end_time - start_time).count();
+  auto duration_ms = std::chrono::duration_cast<time_unit>(end_time - start_time).count();
   return {route, duration_ms};
 }
  

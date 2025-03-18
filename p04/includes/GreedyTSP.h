@@ -32,10 +32,10 @@ public:
   * @brief Resuelve el TSP utilizando el algoritmo voraz.
   *
   * @param graph El grafo que representa la instancia del TSP.
-  * @param time_limit_ms Límite de tiempo en milisegundos (no afecta a este algoritmo).
-  * @return Un par con la ruta obtenida y el tiempo de ejecución en milisegundos.
+  * @param time_limit Límite de tiempo en la unidad definida en TimeUnit.h.
+  * @return Un par con la ruta obtenida y el tiempo de ejecución en la unidad definida en TimeUnit.h.
   */
-  std::pair<std::vector<int>, long long> Solve(const Graph &graph, long long time_limit_ms) override;
+  std::pair<std::vector<int>, long long> Solve(const Graph &graph, long long time_limit) override;
 };
 
 #endif  // GREEDY_TSP_H

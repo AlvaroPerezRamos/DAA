@@ -36,10 +36,10 @@ public:
   * @brief Resuelve el TSP utilizando programación dinámica.
   *
   * @param graph El grafo que representa la instancia del TSP.
-  * @param time_limit_ms Límite de tiempo en milisegundos para la ejecución.
+  * @param time_limit Límite de tiempo en la unidad definida en TimeUnit.h para la ejecución.
   * @return Un par con la ruta (en esta versión se devuelve la ciudad inicial) y el tiempo de ejecución.
   */
-  std::pair<std::vector<int>, long long> Solve(const Graph &graph, long long time_limit_ms) override;
+  std::pair<std::vector<int>, long long> Solve(const Graph &graph, long long time_limit) override;
 };
 
 #endif  // DYNAMIC_PROGRAMMING_TSP_H

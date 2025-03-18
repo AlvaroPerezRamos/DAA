@@ -24,73 +24,42 @@
 #include "GreedyTSP.h"
 #include "InstanceGenerator.h"
 #include <chrono>
+#include <filesystem>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
 #include <string>
 #include <vector>
 
-int main(int argc, char *argv[]) {
-  // Verificar que se proporcionen los argumentos mínimos.
-  if (argc < 2) {
-    std::cerr << "Uso: " << argv[0] << " [ -g <num_ciudades> <fichero_salida> | <ruta_fichero_instancia> ]" << std::endl;
-    return 1;
-  }
+// Estructura para almacenar el resumen de cada instancia (modo bulk)
+struct InstanceResult {
+  std::string instanceName;
+  double bruteValue;
+  long long bruteTime;
+  double dpValue;
+  long long dpTime;
+  double greedyValue;
+  long long greedyTime;
+};
 
-  std::string mode = argv[1];
-
-  // Modo de generación de instancia
-  if (mode == "-g" || mode == "--generate") {
-    if (argc < 4) {
-      std::cerr << "Uso: " << argv[0] << " -g <num_ciudades> <fichero_salida>" << std::endl;
-      return 1;
-    }
-    int num_cities = std::stoi(argv[2]);
-    std::string output_file = argv[3];
-    InstanceGenerator instance_generator;
-    if (instance_generator.GenerateInstance(num_cities, output_file)) {
-      std::cout << "Instancia generada correctamente en: " << output_file << std::endl;
-    } else {
-      std::cerr << "Error al generar la instancia." << std::endl;
-      return 1;
-    }
-    return 0;
-  }
-
-  // Modo resolución TSP: se asume que el primer argumento es la ruta del fichero de instancia.
-  std::string instance_file = argv[1];
-  Graph tsp_graph;
-  if (!tsp_graph.LoadFromFile(instance_file)) {
-    std::cerr << "Error: No se pudo cargar la instancia TSP." << std::endl;
-    return 1;
-  }
-
-  // Tiempo límite de ejecución: 300000 ms = 5 minutos.
-  const int minutes = 5;
-  const long long time_limit_ms = 60000 * minutes;  // 60000 * 5 = 300000
-
-  // Instanciar los algoritmos
-  BruteForceTSP brute_force_solver;
-  GreedyTSP greedy_solver;
-  DynamicProgrammingTSP dp_solver;
-
-  // Ejecutar cada algoritmo
-  auto brute_force_result = brute_force_solver.Solve(tsp_graph, time_limit_ms);
-  auto greedy_result = greedy_solver.Solve(tsp_graph, time_limit_ms);
-  auto dp_result = dp_solver.Solve(tsp_graph, time_limit_ms);
-
-  // Mostrar resultados en formato de tabla
-  std::cout << std::string(75, '-')
-            << std::endl
+// Función auxiliar para imprimir la tabla individual (por instancia)
+void printIndividualTable(const Graph &tsp_graph,
+                          const std::pair<std::vector<int>, long long> &brute_result,
+                          const std::pair<std::vector<int>, long long> &dp_result,
+                          const std::pair<std::vector<int>, long long> &greedy_result,
+                          long long time_limit_ms,
+                          const BruteForceTSP &brute_solver) {
+  // Imprimir cabecera de la tabla individual
+  std::cout << std::string(75, '-') << std::endl
             << std::setw(18) << std::left << "Algoritmo"
             << std::setw(30) << std::left << "Ruta"
             << std::setw(15) << std::left << "Distancia"
             << std::setw(15) << std::left << "Tiempo (ms)"
             << std::endl
-            << std::string(75, '-')
-            << std::endl;
+            << std::string(75, '-') << std::endl;
   
-  auto print_result = [&](const std::string &algorithm_name, const std::pair<std::vector<int>, long long> &result) {
+  auto print_result = [&](const std::string &algorithm_name,
+                            const std::pair<std::vector<int>, long long> &result) {
     std::ostringstream route_stream;
     for (int city : result.first) {
       route_stream << tsp_graph.GetCityName(city) << " ";
@@ -98,20 +67,194 @@ int main(int argc, char *argv[]) {
     std::string route_str = route_stream.str();
     double distance = 0.0;
     if (!result.first.empty()) {
-      distance = brute_force_solver.CalculateRouteDistance(tsp_graph, result.first);  // Usamos este algoritmo idistintamente ya que todos los algoritmos heredan el mismo método
+      // Se utiliza el método CalculateRouteDistance (heredado por todos los algoritmos)
+      distance = brute_solver.CalculateRouteDistance(tsp_graph, result.first);
     }
-    
     std::cout << std::setw(18) << std::left << algorithm_name
               << std::setw(30) << std::left << route_str
               << std::setw(15) << std::left << distance
-              << std::setw(15) << std::left << (result.second >= time_limit_ms ? std::string("EXCESIVO") : std::to_string(result.second))
+              << std::setw(15) << std::left 
+              << (result.second >= time_limit_ms ? std::string("EXCESIVO") : std::to_string(result.second))
               << std::endl;
   };
 
-  print_result("Fuerza Bruta", brute_force_result);
-  print_result("Voraz", greedy_result);
+  print_result("Fuerza Bruta", brute_result);
   print_result("Prog. Dinamica", dp_result);
+  print_result("Voraz", greedy_result);
 
+  std::cout << std::string(75, '-') << std::endl;
+}
+
+int main(int argc, char *argv[]) {
+  // Verificar que se proporcionen los argumentos mínimos.
+  if (argc < 2) {
+    std::cerr << "(i) Uso: " << argv[0]
+              << " [ -g <num_nodos> [<num_instancias> [<fichero_salida>]] | -b <ruta_directorio_instancias> | <ruta_fichero_instancia> ]"
+              << std::endl;
+    return 1;
+  }
+
+  std::string mode = argv[1];
+  // Tiempo límite de ejecución: 5 minutos = 300000 ms.
+  const int minutes = 5;
+  const long long time_limit_ms = 60000 * minutes;
+
+  // Modo de generación de instancia (-g)
+  if (mode == "-g" || mode == "--generate") {
+    if (argc < 3 || argc > 5) {
+      std::cerr << "(i) Uso: " << argv[0] << " -g <num_nodos> [<num_instancias> [<fichero_salida>]]" << std::endl;
+      return 1;
+    }
+    int num_cities = std::stoi(argv[2]);
+    int num_instances = 1;  // Valor por defecto
+    std::string output_file = "";  // Opcional
+
+    if (argc == 3) {
+      // Solo se indica num_cities
+      num_instances = 1;
+    } else if (argc == 4) {
+      // Se intenta interpretar argv[3] como número de instancias.
+      try {
+        num_instances = std::stoi(argv[3]);
+      } catch (...) {
+        // Si falla, se asume que es el nombre del fichero de salida y se genera una única instancia.
+        output_file = argv[3];
+        num_instances = 1;
+      }
+    } else if (argc == 5) {
+      // Se indica número de instancias y un fichero de salida.
+      num_instances = std::stoi(argv[3]);
+      output_file = argv[4];
+    }
+
+    // Si se solicitan varias instancias y se ha indicado un fichero de salida, se emite una advertencia y se ignora.
+    if (num_instances > 1 && !output_file.empty()) {
+      std::cerr << "⚠ [ADVERTENCIA]: Se ha indicado un nombre de fichero de salida, pero se solicita la generación de varias instancias. Se ignorará el nombre indicado." << std::endl;
+      output_file = "";
+    }
+
+    InstanceGenerator instance_generator;
+    if (num_instances == 1) {
+      // Si no se indicó fichero de salida, usar el formato por defecto: "{num_cities}_nodos.txt"
+      if (output_file.empty()) {
+        output_file = "../tests/" + std::to_string(num_cities) + "_nodos.txt";
+      }
+      if (instance_generator.GenerateInstance(num_cities, output_file)) {
+        std::cout << "✔ Instancia generada correctamente en: " << output_file << std::endl;
+      } else {
+        std::cerr << "✘ [ERROR] No se pudo generar la instancia." << std::endl;
+        return 1;
+      }
+    } else {
+      // Generar múltiples instancias: se crea un fichero para cada instancia
+      for (int i = 1; i <= num_instances; i++) {
+        std::string file_name = std::to_string(num_cities) + "_nodos_" + std::to_string(i) + ".txt";
+        if (!instance_generator.GenerateInstance(num_cities, file_name)) {
+          std::cerr << "✘ [ERROR] No se pudo generar la instancia " << i << std::endl;
+          return 1;
+        } else {
+          std::cout << "✔ Instancia " << i << " generada correctamente en: " << file_name << std::endl;
+        }
+      }
+    }
+    return 0;
+  }
+  // Modo bulk: procesar todas las instancias en un directorio
+  else if (mode == "-b" || mode == "--bulk") {
+    if (argc < 3) {
+      std::cerr << "(i) Uso: " << argv[0] << " -b <ruta_directorio_instancias>" << std::endl;
+      return 1;
+    }
+    namespace fs = std::filesystem;
+    std::string directory_path = argv[2];
+    
+    // Vector para almacenar resultados resumen de cada instancia
+    std::vector<InstanceResult> summary_results;
+    
+    // Recorrer cada fichero en el directorio y, para cada uno, imprimir la tabla individual
+    for (const auto &entry : fs::directory_iterator(directory_path)) {
+      if (entry.is_regular_file()) {
+        std::string instance_file = entry.path().string();
+        Graph graph;
+        if (!graph.LoadFromFile(instance_file)) {
+          std::cerr << "✘ [ERROR] No se pudo cargar la instancia: " << instance_file << std::endl;
+          continue;
+        }
+        
+        // Crear instancias de los algoritmos
+        BruteForceTSP bruteForce;
+        DynamicProgrammingTSP dp;
+        GreedyTSP greedy;
+        
+        // Ejecutar los algoritmos
+        auto brute_result = bruteForce.Solve(graph, time_limit_ms);
+        auto dp_result = dp.Solve(graph, time_limit_ms);
+        auto greedy_result = greedy.Solve(graph, time_limit_ms);
+        
+        // Calcular la distancia total de cada ruta
+        double brute_distance = bruteForce.CalculateRouteDistance(graph, brute_result.first);
+        double dp_distance = dp.CalculateRouteDistance(graph, dp_result.first);
+        double greedy_distance = greedy.CalculateRouteDistance(graph, greedy_result.first);
+        
+        // Imprimir la tabla individual para esta instancia
+        std::cout << "\n(i) Resultados para instancia: " << entry.path().filename().string() << std::endl;
+        printIndividualTable(graph, brute_result, dp_result, greedy_result, time_limit_ms, bruteForce);
+        
+        // Almacenar el resumen de resultados
+        summary_results.push_back({entry.path().filename().string(),
+                                  brute_distance, brute_result.second,
+                                  dp_distance, dp_result.second,
+                                  greedy_distance, greedy_result.second});
+      }
+    }
+    
+    // Imprimir la tabla resumen final con todas las instancias
+    std::cout << "\n(i) Tabla resumen de todas las instancias:" << std::endl;
+    std::cout << std::string(158, '-') << std::endl
+              << std::setw(20) << std::left << "Instancia"
+              << std::setw(22) << std::left << "Valor Fuerza Bruta"
+              << std::setw(28) << std::left << "Tiempo Fuerza Bruta (ms)"
+              << std::setw(25) << std::left << "Valor Prog. Dinámica"
+              << std::setw(32) << std::left << "Tiempo Prog. Dinámica (ms)"
+              << std::setw(15) << std::left << "Valor Voraz"
+              << std::setw(20) << std::left << "Tiempo Voraz (ms)" << std::endl
+              << std::string(158, '-') << std::endl;
+    for (const auto &res : summary_results) {
+      std::cout << std::setw(20) << std::left << res.instanceName
+                << std::setw(22) << std::left << res.bruteValue
+                << std::setw(28) << std::left << res.bruteTime
+                << std::setw(24) << std::left << res.dpValue
+                << std::setw(31) << std::left << res.dpTime
+                << std::setw(15) << std::left << res.greedyValue
+                << std::setw(20) << std::left << res.greedyTime
+                << std::endl;
+    }
+    std::cout << std::string(158, '-') << std::endl;
+    return 0;
+  }
+  
+  // Modo individual: procesar una única instancia
+  std::string instance_file = argv[1];
+  Graph tsp_graph;
+  if (!tsp_graph.LoadFromFile(instance_file)) {
+    std::cerr << "✘ [ERROR] No se pudo cargar la instancia TSP." << std::endl;
+    return 1;
+  }
+  
+  // Crear instancias de los algoritmos
+  BruteForceTSP brute_force_solver;
+  GreedyTSP greedy_solver;
+  DynamicProgrammingTSP dp_solver;
+  
+  // Ejecutar los algoritmos
+  auto brute_force_result = brute_force_solver.Solve(tsp_graph, time_limit_ms);
+  auto greedy_result = greedy_solver.Solve(tsp_graph, time_limit_ms);
+  auto dp_result = dp_solver.Solve(tsp_graph, time_limit_ms);
+  
+  // Imprimir la tabla individual para la instancia
+  std::cout << "\n(i) Resultados para la instancia: " << instance_file << std::endl;
+  printIndividualTable(tsp_graph, brute_force_result, dp_result, greedy_result, time_limit_ms, brute_force_solver);
+  
   return 0;
 }
  

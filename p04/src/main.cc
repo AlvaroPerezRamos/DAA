@@ -23,6 +23,7 @@
 #include "graph.h"
 #include "GreedyTSP.h"
 #include "InstanceGenerator.h"
+#include "MixtoTSP.h"                 // MOD 18/03/2025 12:00
 #include "TimeUnit.h"
 #include "TimeUnitAbbreviation.h"
 #include <chrono>
@@ -52,6 +53,8 @@ struct InstanceResult {
   long long dpTime;
   double greedyValue;
   long long greedyTime;
+  double mixtoValue;
+  long long mixtoTime;
 };
 
 // Función auxiliar para imprimir la tabla individual (por instancia)
@@ -59,6 +62,7 @@ void printIndividualTable(const Graph &tsp_graph,
                           const std::pair<std::vector<int>, long long> &brute_result,
                           const std::pair<std::vector<int>, long long> &dp_result,
                           const std::pair<std::vector<int>, long long> &greedy_result,
+                          const std::pair<std::vector<int>, long long> &mixto_result,
                           long long time_limit,
                           const BruteForceTSP &brute_solver) {
   // Imprimir cabecera de la tabla individual
@@ -93,6 +97,7 @@ void printIndividualTable(const Graph &tsp_graph,
   print_result("Fuerza Bruta", brute_result);
   print_result("Prog. Dinamica", dp_result);
   print_result("Voraz", greedy_result);
+  print_result("Mixto", mixto_result);
 
   std::cout << std::string(75, '-') << std::endl;
   std::cout << "⚠ [ADVERTENCIA]: Límite de tiempo de ejecución de cada algoritmo establecido como EXCESIVO en >" + std::to_string(minutes) + "min (" + std::to_string(time_limit)  + time_unit_abbreviation + ")" << std::endl << std::endl;
@@ -201,26 +206,30 @@ int main(int argc, char *argv[]) {
         BruteForceTSP bruteForce;
         DynamicProgrammingTSP dp;
         GreedyTSP greedy;
+        MixtoTSP mixto;
         
         // Ejecutar los algoritmos
         auto brute_result = bruteForce.Solve(graph, time_limit);
         auto dp_result = dp.Solve(graph, time_limit);
         auto greedy_result = greedy.Solve(graph, time_limit);
+        auto mixto_result = mixto.Solve(graph, time_limit);
         
         // Calcular la distancia total de cada ruta
         double brute_distance = bruteForce.CalculateRouteDistance(graph, brute_result.first);
         double dp_distance = dp.CalculateRouteDistance(graph, dp_result.first);
         double greedy_distance = greedy.CalculateRouteDistance(graph, greedy_result.first);
+        double mixto_distance = mixto.CalculateRouteDistance(graph, mixto_result.first);
         
         // Imprimir la tabla individual para esta instancia
         std::cout << "\n(i) Resultados para instancia: " << entry.path().filename().string() << std::endl;
-        printIndividualTable(graph, brute_result, dp_result, greedy_result, time_limit, bruteForce);
+        printIndividualTable(graph, brute_result, dp_result, greedy_result, mixto_result, time_limit, bruteForce);
         
         // Almacenar el resumen de resultados
         summary_results.push_back({entry.path().filename().string(),
                                   brute_distance, brute_result.second,
                                   dp_distance, dp_result.second,
-                                  greedy_distance, greedy_result.second});
+                                  greedy_distance, greedy_result.second,
+                                  mixto_distance, mixto_result.second});
       }
     }
     
@@ -233,7 +242,9 @@ int main(int argc, char *argv[]) {
               << std::setw(25) << std::left << "Valor Prog. Dinámica"
               << std::setw(32) << std::left << "Tiempo Prog. Dinámica (" + time_unit_abbreviation + ")"
               << std::setw(15) << std::left << "Valor Voraz"
-              << std::setw(20) << std::left << "Tiempo Voraz (" + time_unit_abbreviation + ")" << std::endl
+              << std::setw(20) << std::left << "Tiempo Voraz (" + time_unit_abbreviation + ")"
+              << std::setw(15) << std::left << "Valor Mixto"
+              << std::setw(20) << std::left << "Tiempo Mixto (" + time_unit_abbreviation + ")" << std::endl
               << std::string(158, '-') << std::endl;
     for (const auto &res : summary_results) {
       std::cout << std::setw(20) << std::left << res.instanceName
@@ -243,6 +254,8 @@ int main(int argc, char *argv[]) {
                 << std::setw(31) << std::left << (res.dpTime >= time_limit ? std::string("EXCESIVO") : std::to_string(res.dpTime))
                 << std::setw(15) << std::left << res.greedyValue
                 << std::setw(20) << std::left << (res.greedyTime >= time_limit ? std::string("EXCESIVO") : std::to_string(res.greedyTime))
+                << std::setw(15) << std::left << res.mixtoValue
+                << std::setw(20) << std::left << (res.mixtoTime >= time_limit ? std::string("EXCESIVO") : std::to_string(res.mixtoTime))
                 << std::endl;
     }
     std::cout << std::string(158, '-') << std::endl;
@@ -262,15 +275,17 @@ int main(int argc, char *argv[]) {
   BruteForceTSP brute_force_solver;
   GreedyTSP greedy_solver;
   DynamicProgrammingTSP dp_solver;
+  MixtoTSP mixto_solver;
   
   // Ejecutar los algoritmos
   auto brute_force_result = brute_force_solver.Solve(tsp_graph, time_limit);
   auto greedy_result = greedy_solver.Solve(tsp_graph, time_limit);
   auto dp_result = dp_solver.Solve(tsp_graph, time_limit);
+  auto mixto_result = mixto_solver.Solve(tsp_graph, time_limit);
   
   // Imprimir la tabla individual para la instancia
   std::cout << "\n(i) Resultados para la instancia: " << instance_file << std::endl;
-  printIndividualTable(tsp_graph, brute_force_result, dp_result, greedy_result, time_limit, brute_force_solver);
+  printIndividualTable(tsp_graph, brute_force_result, dp_result, greedy_result, mixto_result, time_limit, brute_force_solver);
   
   return 0;
 }

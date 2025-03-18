@@ -235,7 +235,7 @@ int main(int argc, char *argv[]) {
     
     // Imprimir la tabla resumen final con todas las instancias
     std::cout << "\n(i) Tabla resumen de todas las instancias:" << std::endl;
-    std::cout << std::string(158, '-') << std::endl
+    std::cout << std::string(193, '-') << std::endl
               << std::setw(20) << std::left << "Instancia"
               << std::setw(22) << std::left << "Valor Fuerza Bruta"
               << std::setw(28) << std::left << "Tiempo Fuerza Bruta (" + time_unit_abbreviation + ")"
@@ -245,7 +245,7 @@ int main(int argc, char *argv[]) {
               << std::setw(20) << std::left << "Tiempo Voraz (" + time_unit_abbreviation + ")"
               << std::setw(15) << std::left << "Valor Mixto"
               << std::setw(20) << std::left << "Tiempo Mixto (" + time_unit_abbreviation + ")" << std::endl
-              << std::string(158, '-') << std::endl;
+              << std::string(193, '-') << std::endl;
     for (const auto &res : summary_results) {
       std::cout << std::setw(20) << std::left << res.instanceName
                 << std::setw(22) << std::left << res.bruteValue
@@ -258,7 +258,7 @@ int main(int argc, char *argv[]) {
                 << std::setw(20) << std::left << (res.mixtoTime >= time_limit ? std::string("EXCESIVO") : std::to_string(res.mixtoTime))
                 << std::endl;
     }
-    std::cout << std::string(158, '-') << std::endl;
+    std::cout << std::string(193, '-') << std::endl;
     std::cout << "⚠ [ADVERTENCIA]: Límite de tiempo de ejecución de cada algoritmo establecido como EXCESIVO en >" + std::to_string(minutes) + "min (" + std::to_string(time_limit)  + time_unit_abbreviation + ")" << std::endl << std::endl;
     return 0;
   }
